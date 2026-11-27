@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "calculus",
+  "title": "高等微積分工具箱",
+  "description": "以知識網路探索公理、定義、定理與微積分互動圖解。",
+  "defaultLanguage": "zh-TW",
+  "languages": ["zh-TW", "en", "ja", "ko"],
+  "dataset": "data/knowledge.json",
+  "embedProtocolVersion": 1
+}

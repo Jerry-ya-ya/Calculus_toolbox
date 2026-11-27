@@ -1,0 +1,32 @@
+:root {
+  color-scheme: dark;
+  --theme-bg: #06100c;
+  --theme-text: #effff2;
+  --theme-heading: #effff2;
+  --theme-muted: #a7cdb2;
+  --theme-primary: #65ff82;
+  --theme-border: #31513d;
+  --theme-surface: #0c1b12;
+  --theme-card: #102319;
+  --theme-danger: #ff6f7d;
+  font-family: "Inter", "Noto Sans TC", system-ui, sans-serif;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --theme-bg: #f6faf7;
+  --theme-text: #172a20;
+  --theme-heading: #172a20;
+  --theme-muted: #4e6959;
+  --theme-primary: #16663b;
+  --theme-border: #b9cec0;
+  --theme-surface: #ffffff;
+  --theme-card: #edf4ef;
+  --theme-danger: #b02b42;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--theme-bg); color: var(--theme-text); }
+button, input { font: inherit; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--theme-primary); outline-offset: 3px; }
+.mat-icon { font-family: "Material Icons"; font-size: 24px; font-style: normal; line-height: 1; font-feature-settings: "liga"; }
