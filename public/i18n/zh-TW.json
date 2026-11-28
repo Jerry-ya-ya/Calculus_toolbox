@@ -1,7 +1,7 @@
 {
   "mathKnowledge": {
     "hero": {
-      "kicker": "數學工具 / 局部知識視窗",
+      "kicker": "數學工具 / 知識圖",
       "title": "數學知識網路",
       "subtitle": "以任一概念為中心，探索它的前置依賴與後續應用。"
     },
@@ -12,18 +12,18 @@
       "visible": "個可見節點"
     },
     "controls": {
-      "label": "圖譜範圍控制",
-      "dependencies": "向前依賴層數",
-      "applications": "向後應用層數",
-      "fit": "置中圖譜"
+      "label": "圖譜檢視控制",
+      "fit": "顯示完整圖譜"
     },
     "graph": {
-      "label": "Open Circle 局部數學知識圖"
+      "label": "完整數學知識圖"
     },
     "legend": {
       "center": "中心",
       "dependency": "前置依賴",
-      "application": "後續應用"
+      "application": "後續應用",
+      "expansion": "展開關係",
+      "prerequisite": "前提關係"
     },
     "state": {
       "loading": "正在載入數學知識網路…",

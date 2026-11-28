@@ -4,9 +4,14 @@ import { LocalMathGraph } from './math-knowledge.models';
 
 /** Lay out prerequisites below their descendants, including shared prerequisites. */
 export function layoutMathGraph(graph: LocalMathGraph): Map<string, Position> {
+  const fieldAxioms = new Set(graph.edges
+    .filter(edge => edge.source === 'field-axiom' && edge.kind === 'expansion')
+    .map(edge => edge.target));
   const parents = new Map(graph.nodes.map(node => [node.id, [] as string[]]));
   const children = new Map(graph.nodes.map(node => [node.id, [] as string[]]));
   for (const edge of graph.edges) {
+    // Relations within this group remain visible without splitting its row.
+    if (fieldAxioms.has(edge.source) && fieldAxioms.has(edge.target)) continue;
     if (parents.has(edge.target) && children.has(edge.source)) {
       parents.get(edge.target)!.push(edge.source);
       children.get(edge.source)!.push(edge.target);
@@ -48,7 +53,9 @@ export function layoutMathGraph(graph: LocalMathGraph): Map<string, Position> {
         positions.has(parent) ? [positions.get(parent)!.x] : []);
       return values.length ? average(values) : 0;
     };
-    layer.sort((a, b) => parentX(a) - parentX(b) || a.localeCompare(b));
+    const orderKey = (id: string) => id === 'field-closure' ? 'field-associativity'
+      : id === 'field-associativity' ? 'field-closure' : id;
+    layer.sort((a, b) => parentX(a) - parentX(b) || orderKey(a).localeCompare(orderKey(b)));
     layer.forEach((id, index) => positions.set(id, {
       x: (index - (layer.length - 1) / 2) * 180,
       y: rank === 0 ? 0 : -rank * 220,

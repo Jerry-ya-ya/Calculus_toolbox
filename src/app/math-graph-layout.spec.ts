@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import publishedDataset from '../../public/data/knowledge.json';
 
 import { layoutMathGraph } from './math-graph-layout';
 import { MathGraphTraversalService } from './math-graph-traversal.service';
@@ -20,7 +21,9 @@ describe('math graph hierarchy', () => {
       ['field-property', 'function'], ['order-property', 'function'],
       ['function', 'limit'], ['limit', 'continuity'], ['limit', 'derivative'],
       ['continuity', 'derivative'], ['derivative', 'application'],
-    ].map(([source, target]) => ({ id: `${source}-${target}`, source, target, relation: '' })),
+    ].map(([source, target]) => ({
+      id: `${source}-${target}`, source, target, relation: '', kind: 'prerequisite' as const,
+    })),
   };
   const traversal = new MathGraphTraversalService();
 
@@ -67,5 +70,20 @@ describe('math graph hierarchy', () => {
     for (const [id, position] of positions) {
       expect(reordered.get(id)).toEqual(position);
     }
+  });
+
+  it('places closure before associativity in the published field axioms', () => {
+    const published = publishedDataset as MathKnowledgeDataset;
+    const relation = published.edges.find(edge => edge.id === 'field-closure-associativity');
+    expect(relation).toMatchObject({
+      source: 'field-closure', target: 'field-associativity', kind: 'prerequisite',
+    });
+    const graph = traversal.createCompleteGraph(published, 'field-closure');
+    const positions = layoutMathGraph(graph);
+    const children = published.edges.filter(edge => edge.source === 'field-axiom' && edge.kind === 'expansion');
+    expect(children).toHaveLength(6);
+    expect(new Set(children.map(edge => positions.get(edge.target)!.y)).size).toBe(1);
+    expect(positions.get('field-closure')!.x)
+      .toBeLessThan(positions.get('field-associativity')!.x);
   });
 });

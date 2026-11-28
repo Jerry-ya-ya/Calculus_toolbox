@@ -1,7 +1,7 @@
 {
   "mathKnowledge": {
     "hero": {
-      "kicker": "Mathematical tools / Local knowledge window",
+      "kicker": "Mathematical tools / Knowledge graph",
       "title": "Mathematical Knowledge Graph",
       "subtitle": "Center the graph on any concept to explore its prerequisites and downstream applications."
     },
@@ -12,18 +12,18 @@
       "visible": "visible nodes"
     },
     "controls": {
-      "label": "Graph range controls",
-      "dependencies": "Dependency depth",
-      "applications": "Application depth",
+      "label": "Graph view controls",
       "fit": "Fit graph"
     },
     "graph": {
-      "label": "Open Circle local mathematical knowledge graph"
+      "label": "Complete mathematical knowledge graph"
     },
     "legend": {
       "center": "Center",
       "dependency": "Prerequisites",
-      "application": "Applications"
+      "application": "Applications",
+      "expansion": "Expansion",
+      "prerequisite": "Prerequisite"
     },
     "state": {
       "loading": "Loading the mathematical knowledge graph…",

@@ -1,4 +1,4 @@
-export type MathGraphDirection = 'center' | 'dependency' | 'application';
+export type MathGraphDirection = 'center' | 'dependency' | 'application' | 'other';
 
 export interface MathSymbolDefinition {
   symbol: string;
@@ -27,6 +27,7 @@ export interface MathKnowledgeEdge {
   source: string;
   target: string;
   relation: string;
+  kind: 'expansion' | 'prerequisite';
 }
 
 export interface MathKnowledgeDataset {

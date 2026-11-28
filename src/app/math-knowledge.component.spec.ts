@@ -6,6 +6,7 @@ import { MathGraphDataService } from './math-graph-data.service';
 import { MathGraphRendererService } from './math-graph-renderer.service';
 import { MathGraphTraversalService } from './math-graph-traversal.service';
 import { MathKnowledgeComponent } from './math-knowledge.component';
+import { MathKnowledgeDataset } from './math-knowledge.models';
 
 describe('MathKnowledgeComponent KaTeX rendering', () => {
   it('preserves KaTeX inline metrics for fractions and operator limits', () => {
@@ -33,5 +34,35 @@ describe('MathKnowledgeComponent KaTeX rendering', () => {
     expect(rendered).toContain('class="mfrac"');
     expect(rendered).toContain('class="mop op-limits"');
     expect(rendered).toMatch(/style="[^"]*(?:top|height):/);
+  });
+});
+
+describe('MathKnowledgeComponent explanations', () => {
+  it('opens details for every selected node while allowing manual collapse', () => {
+    const renderer = { focus: vi.fn() } as unknown as MathGraphRendererService;
+    const component = new MathKnowledgeComponent(
+      {} as MathGraphDataService,
+      {} as MathGraphTraversalService,
+      renderer,
+      {} as DomSanitizer,
+      { detectChanges: () => undefined } as unknown as ChangeDetectorRef,
+    );
+    component.dataset = {
+      version: 1,
+      defaultCenter: 'first',
+      edges: [],
+      nodes: ['first', 'second'].map(id => ({
+        id, title: id, category: 'definition', definition: id,
+        latex: id, simpleExplanation: id, symbolDefinitions: [],
+      })),
+    } satisfies MathKnowledgeDataset;
+
+    component.focusNode('first');
+    expect(component.detailsExpanded).toBe(true);
+    component.toggleDetails();
+    expect(component.detailsExpanded).toBe(false);
+    component.focusNode('second');
+    expect(component.detailsExpanded).toBe(true);
+    expect(renderer.focus).toHaveBeenLastCalledWith('second');
   });
 });

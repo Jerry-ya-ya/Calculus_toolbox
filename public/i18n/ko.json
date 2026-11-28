@@ -1,7 +1,7 @@
 {
   "mathKnowledge": {
     "hero": {
-      "kicker": "수학 도구 / 로컬 지식 창",
+      "kicker": "수학 도구 / 지식 그래프",
       "title": "수학 지식 그래프",
       "subtitle": "원하는 개념을 중심으로 선행 지식과 이후 응용을 탐색하세요."
     },
@@ -12,18 +12,18 @@
       "visible": "개 표시 노드"
     },
     "controls": {
-      "label": "그래프 범위 설정",
-      "dependencies": "선행 깊이",
-      "applications": "응용 깊이",
-      "fit": "그래프 중앙 맞춤"
+      "label": "그래프 보기 설정",
+      "fit": "전체 그래프 보기"
     },
     "graph": {
-      "label": "Open Circle 로컬 수학 지식 그래프"
+      "label": "전체 수학 지식 그래프"
     },
     "legend": {
       "center": "중심",
       "dependency": "선행 지식",
-      "application": "응용"
+      "application": "응용",
+      "expansion": "확장 관계",
+      "prerequisite": "선행 관계"
     },
     "state": {
       "loading": "수학 지식 그래프를 불러오는 중…",

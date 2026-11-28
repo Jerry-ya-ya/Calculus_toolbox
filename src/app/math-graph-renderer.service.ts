@@ -7,6 +7,8 @@ import { LocalMathGraph } from './math-knowledge.models';
 @Injectable()
 export class MathGraphRendererService {
   private graph?: Core;
+  private focusedNodeId?: string;
+  private previousViewport?: { zoom: number; pan: { x: number; y: number } };
 
   mount(
     container: HTMLElement,
@@ -32,7 +34,9 @@ export class MathGraphRendererService {
           source: edge.source,
           target: edge.target,
           relation: edge.relation,
+          kind: edge.kind,
         },
+        classes: `${edge.kind} ${positions.get(edge.source)?.y === positions.get(edge.target)?.y ? 'same-layer' : ''}`,
       })),
     ];
 
@@ -104,7 +108,7 @@ export class MathGraphRendererService {
           'width': 2,
           'line-color': border,
           'target-arrow-color': border,
-          'target-arrow-shape': 'triangle',
+          'target-arrow-shape': 'none',
           'curve-style': 'taxi',
           'taxi-direction': 'upward',
           'taxi-turn': '50%',
@@ -112,6 +116,16 @@ export class MathGraphRendererService {
           'arrow-scale': 0.9,
           'opacity': 0.86,
         },
+      },
+      {
+        selector: 'edge.prerequisite',
+        style: {
+          'target-arrow-shape': 'triangle',
+        },
+      },
+      {
+        selector: 'edge.same-layer',
+        style: { 'curve-style': 'straight' },
       },
       {
         selector: 'edge:selected',
@@ -140,12 +154,72 @@ export class MathGraphRendererService {
   }
 
   fit(): void {
-    this.graph?.resize();
-    this.graph?.fit(undefined, 72);
+    const graph = this.graph;
+    if (!graph) return;
+    graph.stop();
+    this.focusedNodeId = undefined;
+    this.previousViewport = undefined;
+    graph.resize();
+    graph.fit(undefined, 72);
+  }
+
+  focus(nodeId: string, animate = true): void {
+    const graph = this.graph;
+    if (!graph) return;
+    const node = graph.getElementById(nodeId);
+    if (node.empty()) return;
+
+    graph.stop();
+    if (this.focusedNodeId === nodeId && this.previousViewport) {
+      const viewport = this.previousViewport;
+      this.focusedNodeId = undefined;
+      this.previousViewport = undefined;
+      if (animate) graph.animate(viewport, { duration: 350 });
+      else { graph.zoom(viewport.zoom); graph.pan(viewport.pan); }
+      return;
+    }
+
+    if (!this.previousViewport) {
+      this.previousViewport = { zoom: graph.zoom(), pan: { ...graph.pan() } };
+    }
+    this.focusedNodeId = nodeId;
+
+    graph.nodes().removeClass('center dependency application').addClass('other');
+    node.incomers('edge.prerequisite').sources().removeClass('other').addClass('dependency');
+    node.outgoers('edge.prerequisite').targets().removeClass('other').addClass('application');
+    node.removeClass('other dependency application').addClass('center');
+    graph.resize();
+
+    // Fit the selected concept and its direct neighbors, then keep the
+    // selected concept at the viewport center for predictable navigation.
+    const bounds = node.closedNeighborhood().nodes().boundingBox({
+      includeLabels: false,
+      includeOverlays: false,
+    });
+    const padding = 64;
+    const zoom = Math.min(
+      1.25,
+      graph.maxZoom(),
+      (graph.width() - padding * 2) / Math.max(bounds.w, 1),
+      (graph.height() - padding * 2) / Math.max(bounds.h, 1),
+    );
+    const safeZoom = Math.max(graph.minZoom(), zoom);
+    const position = node.position();
+    const camera = {
+      zoom: safeZoom,
+      pan: {
+        x: graph.width() / 2 - position.x * safeZoom,
+        y: graph.height() / 2 - position.y * safeZoom,
+      },
+    };
+    if (animate) graph.animate(camera, { duration: 350 });
+    else { graph.zoom(camera.zoom); graph.pan(camera.pan); }
   }
 
   destroy(): void {
     this.graph?.destroy();
     this.graph = undefined;
+    this.focusedNodeId = undefined;
+    this.previousViewport = undefined;
   }
 }

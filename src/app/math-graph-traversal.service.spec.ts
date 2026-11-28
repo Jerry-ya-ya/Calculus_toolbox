@@ -18,10 +18,10 @@ describe('MathGraphTraversalService', () => {
     nodes: ['dependency-2', 'dependency-1', 'center', 'application-1', 'application-2']
       .map(node),
     edges: [
-      { id: 'd2-d1', source: 'dependency-2', target: 'dependency-1', relation: 'requires' },
-      { id: 'd1-center', source: 'dependency-1', target: 'center', relation: 'requires' },
-      { id: 'center-a1', source: 'center', target: 'application-1', relation: 'supports' },
-      { id: 'a1-a2', source: 'application-1', target: 'application-2', relation: 'supports' },
+      { id: 'd2-d1', source: 'dependency-2', target: 'dependency-1', relation: 'requires', kind: 'prerequisite' },
+      { id: 'd1-center', source: 'dependency-1', target: 'center', relation: 'requires', kind: 'prerequisite' },
+      { id: 'center-a1', source: 'center', target: 'application-1', relation: 'supports', kind: 'prerequisite' },
+      { id: 'a1-a2', source: 'application-1', target: 'application-2', relation: 'supports', kind: 'prerequisite' },
     ],
   };
 
@@ -46,5 +46,18 @@ describe('MathGraphTraversalService', () => {
 
     expect(graph.nodes.map(item => item.id)).toEqual(['center']);
     expect(graph.edges).toEqual([]);
+  });
+
+  it('keeps every node and edge when selecting a concept', () => {
+    const disconnected: MathKnowledgeDataset = {
+      ...dataset,
+      nodes: [...dataset.nodes, node('unrelated')],
+    };
+    const graph = service.createCompleteGraph(disconnected, 'application-1');
+
+    expect(graph.nodes.map(item => item.id)).toEqual(disconnected.nodes.map(item => item.id));
+    expect(graph.edges).toEqual(disconnected.edges);
+    expect(graph.nodes.find(item => item.id === 'unrelated')?.graphDirection).toBe('other');
+    expect(graph.nodes.find(item => item.id === 'application-1')?.graphDirection).toBe('center');
   });
 });

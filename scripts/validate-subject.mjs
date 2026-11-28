@@ -36,5 +36,6 @@ for (const edge of dataset.edges) {
   assert.ok(nodes.has(edge.source) && nodes.has(edge.target), 'Edge endpoints must exist');
   assert.notEqual(edge.source, edge.target, 'Self-dependencies are unsupported');
   assert.equal(typeof edge.relation, 'string');
+  assert.ok(['expansion', 'prerequisite'].includes(edge.kind), 'Edge kind must be expansion or prerequisite');
 }
 console.log('Validated subject metadata and ' + nodes.size + ' knowledge nodes.');

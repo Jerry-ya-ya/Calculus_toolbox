@@ -1,5 +1,4 @@
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
 import {
@@ -24,7 +23,7 @@ import { LocalMathGraph, MathKnowledgeDataset, MathKnowledgeNode } from './math-
 @Component({
   selector: 'app-math-knowledge',
   standalone: true,
-  imports: [CommonModule, FormsModule, MatIconModule, TranslatePipe],
+  imports: [CommonModule, MatIconModule, TranslatePipe],
   templateUrl: './math-knowledge.component.html',
   styleUrl: './math-knowledge.component.css',
   providers: [
@@ -42,8 +41,6 @@ export class MathKnowledgeComponent implements OnInit, AfterViewInit, OnDestroy 
   dataset?: MathKnowledgeDataset;
   localGraph?: LocalMathGraph;
   selectedNode?: MathKnowledgeNode;
-  dependencyDepth = 6;
-  applicationDepth = 2;
   detailsExpanded = false;
   loading = true;
   errorMessage = '';
@@ -68,7 +65,11 @@ export class MathKnowledgeComponent implements OnInit, AfterViewInit, OnDestroy 
         this.dataset = dataset;
         this.loading = false;
         const requestedNode = new URLSearchParams(window.location.search).get('node');
-        this.focusNode(requestedNode && dataset.nodes.some(node => node.id === requestedNode) ? requestedNode : dataset.defaultCenter);
+        const centerId = requestedNode && dataset.nodes.some(node => node.id === requestedNode)
+          ? requestedNode : dataset.defaultCenter;
+        this.localGraph = this.traversalService.createCompleteGraph(dataset, centerId);
+        this.focusNode(centerId);
+        this.renderGraph();
         this.changeDetector.detectChanges();
       },
       error: () => {
@@ -96,44 +97,40 @@ export class MathKnowledgeComponent implements OnInit, AfterViewInit, OnDestroy 
     }
 
     this.selectedNode = this.dataset.nodes.find(node => node.id === nodeId);
-    this.detailsExpanded = false;
+    this.detailsExpanded = true;
     this.visualizationVersion += 1;
     this.visualizationHost?.clear();
-    this.refreshLocalGraph();
-  }
-
-  setDepth(kind: 'dependency' | 'application', value: number | string): void {
-    const normalized = Math.min(6, Math.max(0, Number(value) || 0));
-    if (kind === 'dependency') {
-      this.dependencyDepth = normalized;
-    } else {
-      this.applicationDepth = normalized;
-    }
-    this.refreshLocalGraph();
-  }
-
-  adjustDepth(kind: 'dependency' | 'application', delta: number): void {
-    const current = kind === 'dependency' ? this.dependencyDepth : this.applicationDepth;
-    this.setDepth(kind, current + delta);
+    this.scheduleVisualization(this.visualizationVersion);
+    this.rendererService.focus(nodeId);
   }
 
   fitGraph(): void {
     this.rendererService.fit();
   }
 
-  async toggleDetails(): Promise<void> {
+  toggleDetails(): void {
     this.detailsExpanded = !this.detailsExpanded;
     this.visualizationVersion += 1;
     const version = this.visualizationVersion;
     this.visualizationHost?.clear();
+    this.scheduleVisualization(version);
+  }
 
-    if (!this.detailsExpanded || !this.selectedNode?.visualization) {
-      return;
-    }
+  private scheduleVisualization(version: number): void {
+    this.visualizationLoading = !!(this.detailsExpanded && this.selectedNode?.visualization);
+    if (!this.visualizationLoading) return;
+    // Let Angular create the expanded details and its ViewChild before
+    // inserting the lazy-loaded interactive visualization.
+    queueMicrotask(() => {
+      if (version === this.visualizationVersion && this.detailsExpanded) {
+        void this.loadVisualization(version);
+      }
+    });
+  }
 
-    this.visualizationLoading = true;
-    this.changeDetector.detectChanges();
-
+  private async loadVisualization(version: number): Promise<void> {
+    const visualization = this.selectedNode?.visualization;
+    if (!visualization) return;
     try {
       const { DerivativeVisualizerComponent } = await import(
         './visualizations/derivative-visualizer.component'
@@ -143,7 +140,7 @@ export class MathKnowledgeComponent implements OnInit, AfterViewInit, OnDestroy 
       }
       this.changeDetector.detectChanges();
       const component = this.visualizationHost?.createComponent(DerivativeVisualizerComponent);
-      component?.setInput('caption', this.selectedNode.visualization.caption);
+      component?.setInput('caption', visualization.caption);
     } finally {
       if (version === this.visualizationVersion) {
         this.visualizationLoading = false;
@@ -175,19 +172,6 @@ export class MathKnowledgeComponent implements OnInit, AfterViewInit, OnDestroy 
     return safeFormula;
   }
 
-  private refreshLocalGraph(): void {
-    if (!this.dataset || !this.selectedNode) {
-      return;
-    }
-    this.localGraph = this.traversalService.createLocalGraph(
-      this.dataset,
-      this.selectedNode.id,
-      this.dependencyDepth,
-      this.applicationDepth,
-    );
-    this.renderGraph();
-  }
-
   private renderGraph(): void {
     if (!this.viewReady || !this.graphHost || !this.localGraph) {
       return;
@@ -201,5 +185,6 @@ export class MathKnowledgeComponent implements OnInit, AfterViewInit, OnDestroy 
         this.changeDetector.detectChanges();
       },
     );
+    if (this.selectedNode) this.rendererService.focus(this.selectedNode.id, false);
   }
 }

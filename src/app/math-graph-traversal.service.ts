@@ -15,6 +15,25 @@ interface TraversalRecord {
 
 @Injectable()
 export class MathGraphTraversalService {
+  createCompleteGraph(dataset: MathKnowledgeDataset, centerId: string): LocalMathGraph {
+    const connected = this.createLocalGraph(
+      dataset, centerId, dataset.nodes.length, dataset.nodes.length,
+    );
+    const records = new Map(connected.nodes.map(node => [node.id, node]));
+    return {
+      centerId,
+      nodes: dataset.nodes.map(node => {
+        const record = records.get(node.id);
+        return {
+          ...node,
+          graphDirection: record?.graphDirection ?? 'other',
+          graphDepth: record?.graphDepth ?? 0,
+        };
+      }),
+      edges: dataset.edges,
+    };
+  }
+
   createLocalGraph(
     dataset: MathKnowledgeDataset,
     centerId: string,

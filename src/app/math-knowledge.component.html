@@ -17,28 +17,6 @@
   }
 
   <section class="graph-controls" [attr.aria-label]="'mathKnowledge.controls.label' | translate">
-    <div class="depth-control">
-      <span>{{ 'mathKnowledge.controls.dependencies' | translate }}</span>
-      <button type="button" (click)="adjustDepth('dependency', -1)" [disabled]="dependencyDepth === 0" aria-label="Decrease dependency depth">
-        <mat-icon>remove</mat-icon>
-      </button>
-      <input type="number" min="0" max="6" [ngModel]="dependencyDepth" (ngModelChange)="setDepth('dependency', $event)">
-      <button type="button" (click)="adjustDepth('dependency', 1)" [disabled]="dependencyDepth === 6" aria-label="Increase dependency depth">
-        <mat-icon>add</mat-icon>
-      </button>
-    </div>
-
-    <div class="depth-control">
-      <span>{{ 'mathKnowledge.controls.applications' | translate }}</span>
-      <button type="button" (click)="adjustDepth('application', -1)" [disabled]="applicationDepth === 0" aria-label="Decrease application depth">
-        <mat-icon>remove</mat-icon>
-      </button>
-      <input type="number" min="0" max="6" [ngModel]="applicationDepth" (ngModelChange)="setDepth('application', $event)">
-      <button type="button" (click)="adjustDepth('application', 1)" [disabled]="applicationDepth === 6" aria-label="Increase application depth">
-        <mat-icon>add</mat-icon>
-      </button>
-    </div>
-
     <button class="fit-button" type="button" (click)="fitGraph()">
       <mat-icon>center_focus_strong</mat-icon>
       <span>{{ 'mathKnowledge.controls.fit' | translate }}</span>
@@ -52,9 +30,11 @@
           <span class="legend-center">{{ 'mathKnowledge.legend.center' | translate }}</span>
           <span class="legend-dependency">{{ 'mathKnowledge.legend.dependency' | translate }}</span>
           <span class="legend-application">{{ 'mathKnowledge.legend.application' | translate }}</span>
+          <span class="legend-expansion">{{ 'mathKnowledge.legend.expansion' | translate }}</span>
+          <span class="legend-prerequisite">{{ 'mathKnowledge.legend.prerequisite' | translate }}</span>
         </div>
         @if (localGraph) {
-          <span>{{ localGraph.nodes.length }} {{ 'mathKnowledge.stats.visible' | translate }}</span>
+          <span>{{ localGraph.nodes.length }} {{ 'mathKnowledge.stats.nodes' | translate }}</span>
         }
       </div>
       <div #graphHost class="graph-canvas"></div>
