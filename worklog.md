@@ -7,3 +7,5 @@
 ## 2026/11/28
 
 - Display the complete calculus knowledge graph with focus and viewport restoration, typed expansion and prerequisite edges, expanded explanations, updated translations and documentation, and graph interaction tests.
+
+- Add bilingual concept labels, fit graph labels to nodes, enable canvas click zoom controls, and move graph controls into a responsive graph header.

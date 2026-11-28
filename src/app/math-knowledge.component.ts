@@ -18,7 +18,7 @@ import { Subscription } from 'rxjs';
 import { MathGraphDataService } from './math-graph-data.service';
 import { MathGraphRendererService } from './math-graph-renderer.service';
 import { MathGraphTraversalService } from './math-graph-traversal.service';
-import { LocalMathGraph, MathKnowledgeDataset, MathKnowledgeNode } from './math-knowledge.models';
+import { LocalMathGraph, MathKnowledgeDataset, MathKnowledgeNode, MathKnowledgeEdge } from './math-knowledge.models';
 
 @Component({
   selector: 'app-math-knowledge',
@@ -41,6 +41,7 @@ export class MathKnowledgeComponent implements OnInit, AfterViewInit, OnDestroy 
   dataset?: MathKnowledgeDataset;
   localGraph?: LocalMathGraph;
   selectedNode?: MathKnowledgeNode;
+  selectedRelation?: MathKnowledgeEdge;
   detailsExpanded = false;
   loading = true;
   errorMessage = '';
@@ -97,6 +98,7 @@ export class MathKnowledgeComponent implements OnInit, AfterViewInit, OnDestroy 
     }
 
     this.selectedNode = this.dataset.nodes.find(node => node.id === nodeId);
+    this.selectedRelation = undefined;
     this.detailsExpanded = true;
     this.visualizationVersion += 1;
     this.visualizationHost?.clear();
@@ -182,6 +184,10 @@ export class MathKnowledgeComponent implements OnInit, AfterViewInit, OnDestroy 
       this.localGraph,
       nodeId => {
         this.focusNode(nodeId);
+        this.changeDetector.detectChanges();
+      },
+      edgeId => {
+        this.selectedRelation = this.dataset?.edges.find(edge => edge.id === edgeId);
         this.changeDetector.detectChanges();
       },
     );

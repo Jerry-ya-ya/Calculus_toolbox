@@ -27,7 +27,9 @@ export interface MathKnowledgeEdge {
   source: string;
   target: string;
   relation: string;
-  kind: 'expansion' | 'prerequisite';
+  kind: 'expansion' | 'prerequisite' | 'implication' | 'conditional' | 'foundation';
+  explanation?: string;
+  counterexample?: string;
 }
 
 export interface MathKnowledgeDataset {

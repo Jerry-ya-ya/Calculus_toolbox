@@ -25,6 +25,8 @@
           <span class="legend-application">{{ 'mathKnowledge.legend.application' | translate }}</span>
           <span class="legend-expansion">{{ 'mathKnowledge.legend.expansion' | translate }}</span>
           <span class="legend-prerequisite">{{ 'mathKnowledge.legend.prerequisite' | translate }}</span>
+          <span class="legend-foundation" title="提供實數的運算與次序基礎，不表示必然推論">基礎支持</span>
+          <span class="legend-conditional" title="點選圖中的橘色虛線，可查看成立條件、說明與反例">條件關係（有說明）</span>
         </div>
         <button class="fit-button" type="button" (click)="fitGraph()">
           <mat-icon>center_focus_strong</mat-icon>
@@ -43,6 +45,14 @@
     </section>
 
     <section class="node-inspector" aria-live="polite">
+      @if (selectedRelation) {
+        <section class="relation-explanation">
+          <h2>需空間完備才保證</h2>
+          <p>{{ selectedRelation.explanation }}</p>
+          <h3>反例：有理數空間 ℚ</h3>
+          <p>{{ selectedRelation.counterexample }}</p>
+        </section>
+      }
       @if (selectedNode) {
         <div class="node-inspector__heading">
           <span>{{ selectedNode.category }}</span>

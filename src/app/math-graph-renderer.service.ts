@@ -15,9 +15,20 @@ export class MathGraphRendererService {
     container: HTMLElement,
     localGraph: LocalMathGraph,
     onNodeSelected: (nodeId: string) => void,
+    onEdgeSelected?: (edgeId: string) => void,
   ): void {
     this.destroy();
     const positions = layoutMathGraph(localGraph);
+    const bends = new Map<string, number>();
+    for (const target of localGraph.nodes) {
+      const incoming = localGraph.edges.filter(edge => edge.target === target.id)
+        .sort((a, b) => (positions.get(a.source)?.x ?? 0) - (positions.get(b.source)?.x ?? 0)
+          || a.id.localeCompare(b.id));
+      incoming.forEach((edge, index) => {
+        const offset = (index - (incoming.length - 1) / 2) * 18;
+        bends.set(edge.id, offset || 24);
+      });
+    }
     const measure = container.ownerDocument.createElement('canvas').getContext('2d');
     if (measure) measure.font = '700 12px Arial';
     const labelData = (title: string) => {
@@ -47,6 +58,8 @@ export class MathGraphRendererService {
           target: edge.target,
           relation: edge.relation,
           kind: edge.kind,
+          curveBend: bends.get(edge.id) ?? 24,
+          relationLabel: edge.kind === 'conditional' ? '空間完備' : '',
         },
         classes: `${edge.kind} ${positions.get(edge.source)?.y === positions.get(edge.target)?.y ? 'same-layer' : ''}`,
       })),
@@ -117,20 +130,20 @@ export class MathGraphRendererService {
       {
         selector: 'edge',
         style: {
-          'width': 2,
+          'width': 3,
+          'z-index': 10,
           'line-color': border,
           'target-arrow-color': border,
           'target-arrow-shape': 'none',
-          'curve-style': 'taxi',
-          'taxi-direction': 'upward',
-          'taxi-turn': '50%',
-          'taxi-turn-min-distance': 24,
+          'curve-style': 'unbundled-bezier',
+          'control-point-distances': 'data(curveBend)',
+          'control-point-weights': 0.5,
           'arrow-scale': 0.9,
-          'opacity': 0.86,
+          'opacity': 1,
         },
       },
       {
-        selector: 'edge.prerequisite',
+        selector: 'edge.prerequisite, edge.implication, edge.conditional',
         style: {
           'target-arrow-shape': 'triangle',
         },
@@ -149,6 +162,20 @@ export class MathGraphRendererService {
       },
     ];
 
+    stylesheet.push({ selector: 'edge.foundation', style: {
+      'line-style': 'dotted', 'line-color': '#7c9bd6', 'target-arrow-shape': 'none',
+      'width': 2.5, 'z-index': 0,
+    } }, { selector: 'edge.implication, edge.conditional', style: {
+      // Equal offsets relative to opposite directions put these edges
+      // on opposite sides of the line between the two nodes.
+      'curve-style': 'unbundled-bezier',
+      'control-point-distances': 110,
+      'control-point-weights': 0.5,
+    } }, { selector: 'edge.conditional', style: {
+      'line-style': 'dashed', 'line-color': '#d97706', 'target-arrow-color': '#d97706',
+      'label': 'data(relationLabel)', 'font-size': 11, 'color': text,
+      'text-background-color': surface, 'text-background-opacity': 1, 'text-background-padding': '4px',
+    } });
     this.graph = cytoscape({
       container,
       elements,
@@ -161,6 +188,7 @@ export class MathGraphRendererService {
     });
 
     this.graph.on('tap', 'node', event => onNodeSelected(event.target.id()));
+    this.graph.on('tap', 'edge.conditional', event => onEdgeSelected?.(event.target.id()));
     this.graph.on('mouseover', 'node', event => event.target.addClass('hovered'));
     this.graph.on('mouseout', 'node', event => event.target.removeClass('hovered'));
     const graph = this.graph;

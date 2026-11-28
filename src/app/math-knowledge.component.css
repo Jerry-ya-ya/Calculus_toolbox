@@ -261,3 +261,7 @@
 .graph-viewport { position: relative; flex: 1; min-height: 350px; }
 .graph-viewport .graph-canvas,
 .graph-viewport .graph-state { inset: 0; }
+.graph-legend .legend-foundation::before { width: 22px; height: 0; border: 0; border-top: 3px dotted #7c9bd6; border-radius: 0; }
+.graph-legend .legend-conditional { position: relative; }
+.graph-legend .legend-conditional::before { width: 22px; height: 0; border: 0; border-top: 2px dashed #d97706; border-radius: 0; }
+.graph-legend .legend-conditional::after { content: ''; position: absolute; left: 18px; top: 50%; transform: translateY(-50%); border-left: 6px solid #d97706; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }

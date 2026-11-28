@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 6,
   "defaultCenter": "gradient",
   "nodes": [
     {
@@ -10,8 +10,16 @@
       "latex": "(\\mathbb{R},+,\\cdot)\\text{ is a field}",
       "simpleExplanation": "實數的四則運算之所以能穩定使用，是因為它們共同遵守一套基本規則。",
       "symbolDefinitions": [
-        { "symbol": "R", "latex": "\\mathbb{R}", "description": "實數所形成的集合。" },
-        { "symbol": "+, ·", "latex": "+,\\cdot", "description": "實數上的加法與乘法運算。" }
+        {
+          "symbol": "R",
+          "latex": "\\mathbb{R}",
+          "description": "實數所形成的集合。"
+        },
+        {
+          "symbol": "+, ·",
+          "latex": "+,\\cdot",
+          "description": "實數上的加法與乘法運算。"
+        }
       ]
     },
     {
@@ -22,8 +30,16 @@
       "latex": "\\forall a,b\\in\\mathbb{R},\\quad a+b\\in\\mathbb{R},\\quad ab\\in\\mathbb{R}",
       "simpleExplanation": "用實數做加法或乘法，不會跑出實數系統之外。",
       "symbolDefinitions": [
-        { "symbol": "a, b", "latex": "a,b\\in\\mathbb{R}", "description": "任意兩個實數。" },
-        { "symbol": "∈", "latex": "\\in", "description": "表示某個元素屬於一個集合。" }
+        {
+          "symbol": "a, b",
+          "latex": "a,b\\in\\mathbb{R}",
+          "description": "任意兩個實數。"
+        },
+        {
+          "symbol": "∈",
+          "latex": "\\in",
+          "description": "表示某個元素屬於一個集合。"
+        }
       ]
     },
     {
@@ -34,7 +50,11 @@
       "latex": "a+b=b+a,\\qquad ab=ba",
       "simpleExplanation": "相加或相乘時，前後順序不影響答案。",
       "symbolDefinitions": [
-        { "symbol": "a, b", "latex": "a,b", "description": "任意實數。" }
+        {
+          "symbol": "a, b",
+          "latex": "a,b",
+          "description": "任意實數。"
+        }
       ]
     },
     {
@@ -45,7 +65,11 @@
       "latex": "(a+b)+c=a+(b+c),\\qquad (ab)c=a(bc)",
       "simpleExplanation": "只做加法或只做乘法時，括號換位置不會改變答案。",
       "symbolDefinitions": [
-        { "symbol": "a, b, c", "latex": "a,b,c", "description": "任意三個實數。" }
+        {
+          "symbol": "a, b, c",
+          "latex": "a,b,c",
+          "description": "任意三個實數。"
+        }
       ]
     },
     {
@@ -56,8 +80,16 @@
       "latex": "a+0=a,\\qquad a\\cdot1=a,\\qquad 0\\ne1",
       "simpleExplanation": "加上 0 或乘上 1，都會保留原來的數。",
       "symbolDefinitions": [
-        { "symbol": "0", "latex": "0", "description": "加法單位元素。" },
-        { "symbol": "1", "latex": "1", "description": "乘法單位元素。" }
+        {
+          "symbol": "0",
+          "latex": "0",
+          "description": "加法單位元素。"
+        },
+        {
+          "symbol": "1",
+          "latex": "1",
+          "description": "乘法單位元素。"
+        }
       ]
     },
     {
@@ -68,8 +100,16 @@
       "latex": "a+(-a)=0,\\qquad a\\ne0\\Rightarrow a\\cdot a^{-1}=1",
       "simpleExplanation": "每個數都能用相反數抵消；非零的數也能用倒數抵消乘法。",
       "symbolDefinitions": [
-        { "symbol": "−a", "latex": "-a", "description": "a 的加法反元素。" },
-        { "symbol": "a⁻¹", "latex": "a^{-1}", "description": "非零實數 a 的乘法反元素。" }
+        {
+          "symbol": "−a",
+          "latex": "-a",
+          "description": "a 的加法反元素。"
+        },
+        {
+          "symbol": "a⁻¹",
+          "latex": "a^{-1}",
+          "description": "非零實數 a 的乘法反元素。"
+        }
       ]
     },
     {
@@ -80,7 +120,11 @@
       "latex": "a(b+c)=ab+ac",
       "simpleExplanation": "括號外的乘數，可以分別乘進括號內的每一項。",
       "symbolDefinitions": [
-        { "symbol": "a, b, c", "latex": "a,b,c", "description": "任意三個實數。" }
+        {
+          "symbol": "a, b, c",
+          "latex": "a,b,c",
+          "description": "任意三個實數。"
+        }
       ]
     },
     {
@@ -91,8 +135,16 @@
       "latex": "(\\mathbb{R},<)\\text{ is an ordered field}",
       "simpleExplanation": "實數不只可以運算，也能按大小排成一條與運算相容的數線。",
       "symbolDefinitions": [
-        { "symbol": "<", "latex": "<", "description": "實數之間的嚴格小於關係。" },
-        { "symbol": "ordered field", "latex": "(\\mathbb{R},+,\\cdot,<)", "description": "運算與大小順序彼此相容的體。" }
+        {
+          "symbol": "<",
+          "latex": "<",
+          "description": "實數之間的嚴格小於關係。"
+        },
+        {
+          "symbol": "ordered field",
+          "latex": "(\\mathbb{R},+,\\cdot,<)",
+          "description": "運算與大小順序彼此相容的體。"
+        }
       ]
     },
     {
@@ -103,7 +155,11 @@
       "latex": "\\text{exactly one of }a<b,\\quad a=b,\\quad a>b",
       "simpleExplanation": "比較兩個實數時，只有小於、等於、大於其中一種情況成立。",
       "symbolDefinitions": [
-        { "symbol": "a, b", "latex": "a,b\\in\\mathbb{R}", "description": "被比較的兩個實數。" }
+        {
+          "symbol": "a, b",
+          "latex": "a,b\\in\\mathbb{R}",
+          "description": "被比較的兩個實數。"
+        }
       ]
     },
     {
@@ -114,7 +170,11 @@
       "latex": "a<b\\land b<c\\Rightarrow a<c",
       "simpleExplanation": "如果 a 排在 b 前面、b 又排在 c 前面，那麼 a 一定排在 c 前面。",
       "symbolDefinitions": [
-        { "symbol": "⇒", "latex": "\\Rightarrow", "description": "表示前面的條件可推出後面的結論。" }
+        {
+          "symbol": "⇒",
+          "latex": "\\Rightarrow",
+          "description": "表示前面的條件可推出後面的結論。"
+        }
       ]
     },
     {
@@ -125,7 +185,11 @@
       "latex": "a<b\\Rightarrow a+c<b+c",
       "simpleExplanation": "比較的兩邊一起平移相同距離，前後次序不會改變。",
       "symbolDefinitions": [
-        { "symbol": "c", "latex": "c\\in\\mathbb{R}", "description": "不等式兩邊共同加上的實數。" }
+        {
+          "symbol": "c",
+          "latex": "c\\in\\mathbb{R}",
+          "description": "不等式兩邊共同加上的實數。"
+        }
       ]
     },
     {
@@ -136,7 +200,11 @@
       "latex": "a<b\\land 0<c\\Rightarrow ac<bc",
       "simpleExplanation": "比較的兩邊同時用正數放大或縮小，前後次序不會改變。",
       "symbolDefinitions": [
-        { "symbol": "c > 0", "latex": "c>0", "description": "兩邊共同乘上的正實數。" }
+        {
+          "symbol": "c > 0",
+          "latex": "c>0",
+          "description": "兩邊共同乘上的正實數。"
+        }
       ]
     },
     {
@@ -147,8 +215,16 @@
       "latex": "f: D \\subseteq \\mathbb{R} \\to \\mathbb{R}, \\qquad x \\mapsto f(x)",
       "simpleExplanation": "把一個數字送進規則，得到唯一的一個數字。",
       "symbolDefinitions": [
-        { "symbol": "D", "latex": "D", "description": "函數的定義域。" },
-        { "symbol": "f(x)", "latex": "f(x)", "description": "輸入 x 對應的函數值。" }
+        {
+          "symbol": "D",
+          "latex": "D",
+          "description": "函數的定義域。"
+        },
+        {
+          "symbol": "f(x)",
+          "latex": "f(x)",
+          "description": "輸入 x 對應的函數值。"
+        }
       ]
     },
     {
@@ -159,8 +235,16 @@
       "latex": "\\lim_{x \\to a} f(x)=L",
       "simpleExplanation": "不一定要碰到目標點，只看越靠近時，函數值正在靠近哪裡。",
       "symbolDefinitions": [
-        { "symbol": "a", "latex": "a", "description": "輸入所接近的目標點。" },
-        { "symbol": "L", "latex": "L", "description": "函數值所接近的極限值。" }
+        {
+          "symbol": "a",
+          "latex": "a",
+          "description": "輸入所接近的目標點。"
+        },
+        {
+          "symbol": "L",
+          "latex": "L",
+          "description": "函數值所接近的極限值。"
+        }
       ]
     },
     {
@@ -171,8 +255,16 @@
       "latex": "\\lim_{x \\to a} f(x)=f(a)",
       "simpleExplanation": "在這個點附近畫函數圖形時，不需要把筆抬起來。",
       "symbolDefinitions": [
-        { "symbol": "f(a)", "latex": "f(a)", "description": "函數在 a 點的實際值。" },
-        { "symbol": "lim", "latex": "\\lim_{x \\to a}", "description": "從 a 附近觀察函數的趨勢。" }
+        {
+          "symbol": "f(a)",
+          "latex": "f(a)",
+          "description": "函數在 a 點的實際值。"
+        },
+        {
+          "symbol": "lim",
+          "latex": "\\lim_{x \\to a}",
+          "description": "從 a 附近觀察函數的趨勢。"
+        }
       ]
     },
     {
@@ -183,8 +275,16 @@
       "latex": "f'(x)=\\lim_{h \\to 0}\\frac{f(x+h)-f(x)}{h}",
       "simpleExplanation": "把觀察時間縮到非常短，量出函數此刻變化得有多快。",
       "symbolDefinitions": [
-        { "symbol": "f'(x)", "latex": "f'(x)", "description": "f 在 x 點的瞬時變化率。" },
-        { "symbol": "h", "latex": "h", "description": "趨近於零的輸入增量。" }
+        {
+          "symbol": "f'(x)",
+          "latex": "f'(x)",
+          "description": "f 在 x 點的瞬時變化率。"
+        },
+        {
+          "symbol": "h",
+          "latex": "h",
+          "description": "趨近於零的輸入增量。"
+        }
       ],
       "visualization": {
         "type": "derivative-tangent",
@@ -199,8 +299,16 @@
       "latex": "\\exists c \\in (a,b):\\quad f'(c)=\\frac{f(b)-f(a)}{b-a}",
       "simpleExplanation": "一段旅程中的某個瞬間速度，一定等於整段旅程的平均速度。",
       "symbolDefinitions": [
-        { "symbol": "c", "latex": "c \\in (a,b)", "description": "滿足結論的區間內點。" },
-        { "symbol": "average", "latex": "\\frac{f(b)-f(a)}{b-a}", "description": "區間上的平均變化率。" }
+        {
+          "symbol": "c",
+          "latex": "c \\in (a,b)",
+          "description": "滿足結論的區間內點。"
+        },
+        {
+          "symbol": "average",
+          "latex": "\\frac{f(b)-f(a)}{b-a}",
+          "description": "區間上的平均變化率。"
+        }
       ]
     },
     {
@@ -211,8 +319,16 @@
       "latex": "\\frac{d}{dx}f(g(x))=f'(g(x))g'(x)",
       "simpleExplanation": "變化一層一層傳遞，總影響是每一層影響相乘。",
       "symbolDefinitions": [
-        { "symbol": "g(x)", "latex": "g(x)", "description": "先被計算的內層函數。" },
-        { "symbol": "f", "latex": "f", "description": "接收 g(x) 的外層函數。" }
+        {
+          "symbol": "g(x)",
+          "latex": "g(x)",
+          "description": "先被計算的內層函數。"
+        },
+        {
+          "symbol": "f",
+          "latex": "f",
+          "description": "接收 g(x) 的外層函數。"
+        }
       ]
     },
     {
@@ -223,8 +339,16 @@
       "latex": "\\frac{\\partial f}{\\partial x_i}(\\mathbf{x})=\\lim_{h\\to0}\\frac{f(\\mathbf{x}+h\\mathbf{e}_i)-f(\\mathbf{x})}{h}",
       "simpleExplanation": "面對很多旋鈕時，先固定其他旋鈕，只轉動其中一個來看影響。",
       "symbolDefinitions": [
-        { "symbol": "partial", "latex": "\\partial", "description": "表示多變數函數的偏微分。" },
-        { "symbol": "e_i", "latex": "\\mathbf{e}_i", "description": "第 i 個座標方向的單位向量。" }
+        {
+          "symbol": "partial",
+          "latex": "\\partial",
+          "description": "表示多變數函數的偏微分。"
+        },
+        {
+          "symbol": "e_i",
+          "latex": "\\mathbf{e}_i",
+          "description": "第 i 個座標方向的單位向量。"
+        }
       ]
     },
     {
@@ -235,8 +359,16 @@
       "latex": "\\nabla f(\\mathbf{x})=\\left(\\frac{\\partial f}{\\partial x_1},\\ldots,\\frac{\\partial f}{\\partial x_n}\\right)",
       "simpleExplanation": "站在山坡上，梯度就是最陡的上坡方向與坡度。",
       "symbolDefinitions": [
-        { "symbol": "nabla", "latex": "\\nabla f", "description": "函數 f 的梯度向量。" },
-        { "symbol": "x", "latex": "\\mathbf{x}", "description": "由多個座標組成的輸入向量。" }
+        {
+          "symbol": "nabla",
+          "latex": "\\nabla f",
+          "description": "函數 f 的梯度向量。"
+        },
+        {
+          "symbol": "x",
+          "latex": "\\mathbf{x}",
+          "description": "由多個座標組成的輸入向量。"
+        }
       ]
     },
     {
@@ -247,8 +379,16 @@
       "latex": "\\min_{\\mathbf{x}} f(\\mathbf{x})\\quad \\text{s.t.}\\quad g(\\mathbf{x})=0",
       "simpleExplanation": "不是任意找最低點，而是在規則允許的範圍內找最低點。",
       "symbolDefinitions": [
-        { "symbol": "f", "latex": "f(\\mathbf{x})", "description": "希望最小化或最大化的目標函數。" },
-        { "symbol": "g", "latex": "g(\\mathbf{x})=0", "description": "解必須滿足的限制條件。" }
+        {
+          "symbol": "f",
+          "latex": "f(\\mathbf{x})",
+          "description": "希望最小化或最大化的目標函數。"
+        },
+        {
+          "symbol": "g",
+          "latex": "g(\\mathbf{x})=0",
+          "description": "解必須滿足的限制條件。"
+        }
       ]
     },
     {
@@ -259,8 +399,16 @@
       "latex": "f(x)=\\sum_{n=0}^{\\infty}\\frac{f^{(n)}(a)}{n!}(x-a)^n",
       "simpleExplanation": "只知道函數在一點附近的變化資訊，也能拼出一個局部近似模型。",
       "symbolDefinitions": [
-        { "symbol": "f(n)", "latex": "f^{(n)}(a)", "description": "f 在 a 點的第 n 階導數。" },
-        { "symbol": "n!", "latex": "n!", "description": "n 的階乘，用來調整各階項的尺度。" }
+        {
+          "symbol": "f(n)",
+          "latex": "f^{(n)}(a)",
+          "description": "f 在 a 點的第 n 階導數。"
+        },
+        {
+          "symbol": "n!",
+          "latex": "n!",
+          "description": "n 的階乘，用來調整各階項的尺度。"
+        }
       ]
     },
     {
@@ -271,47 +419,431 @@
       "latex": "x_{k+1}=x_k-\\frac{f(x_k)}{f'(x_k)}",
       "simpleExplanation": "從一個猜測開始，沿著切線快速修正，逐步靠近方程的解。",
       "symbolDefinitions": [
-        { "symbol": "x_k", "latex": "x_k", "description": "第 k 次迭代的近似值。" },
-        { "symbol": "f'(x_k)", "latex": "f'(x_k)", "description": "目前位置的切線斜率。" }
+        {
+          "symbol": "x_k",
+          "latex": "x_k",
+          "description": "第 k 次迭代的近似值。"
+        },
+        {
+          "symbol": "f'(x_k)",
+          "latex": "f'(x_k)",
+          "description": "目前位置的切線斜率。"
+        }
+      ]
+    },
+    {
+      "id": "sequence",
+      "title": "Sequence（數列）",
+      "category": "definition",
+      "definition": "數列是以正整數為索引的函數，將每個 n 對應到空間 X 中的一個元素 x_n。實數數列取 X=ℝ。",
+      "latex": "x:\\mathbb{N}_{\\geq 1}\\to X,\\quad n\\mapsto x_n",
+      "simpleExplanation": "按順序排列的一串元素；討論收斂時必須指定元素所屬的空間。",
+      "symbolDefinitions": [
+        {
+          "symbol": "X",
+          "latex": "X",
+          "description": "數列所在的空間。"
+        },
+        {
+          "symbol": "d",
+          "latex": "d(x,y)",
+          "description": "空間中兩個元素的距離；在實數中是 |x−y|。"
+        }
+      ]
+    },
+    {
+      "id": "cauchy-sequence",
+      "title": "Cauchy Sequence（柯西數列）",
+      "category": "definition",
+      "definition": "在度量空間 (X,d) 中，若任意 ε>0 都存在 N，使 m,n≥N 時 d(x_m,x_n)<ε，則稱此數列為 Cauchy 數列。",
+      "latex": "\\forall\\varepsilon>0\\;\\exists N\\;\\forall m,n\\geq N:\\ d(x_m,x_n)<\\varepsilon",
+      "simpleExplanation": "後面的項彼此越來越接近。在完備空間（例如 ℝ）中，這保證數列收斂於該空間。",
+      "symbolDefinitions": [
+        {
+          "symbol": "X",
+          "latex": "X",
+          "description": "數列所在的空間。"
+        },
+        {
+          "symbol": "d",
+          "latex": "d(x,y)",
+          "description": "空間中兩個元素的距離；在實數中是 |x−y|。"
+        }
+      ]
+    },
+    {
+      "id": "sequence-convergence",
+      "title": "Sequence Convergence（數列收斂）",
+      "category": "definition",
+      "definition": "在度量空間 (X,d) 中，若存在 L∈X，使任意 ε>0 都有 N，且 n≥N 時 d(x_n,L)<ε，則數列收斂到 L。",
+      "latex": "\\exists L\\in X\\;\\forall\\varepsilon>0\\;\\exists N\\;\\forall n\\geq N:\\ d(x_n,L)<\\varepsilon",
+      "simpleExplanation": "數列的項越來越接近空間內的一個固定極限。任何收斂數列都是 Cauchy 數列。",
+      "symbolDefinitions": [
+        {
+          "symbol": "X",
+          "latex": "X",
+          "description": "數列所在的空間。"
+        },
+        {
+          "symbol": "d",
+          "latex": "d(x,y)",
+          "description": "空間中兩個元素的距離；在實數中是 |x−y|。"
+        }
       ]
     }
   ],
   "edges": [
-    { "id": "field-axiom-closure", "source": "field-axiom", "target": "field-closure", "relation": "includes", "kind": "expansion" },
-    { "id": "field-axiom-commutativity", "source": "field-axiom", "target": "field-commutativity", "relation": "includes", "kind": "expansion" },
-    { "id": "field-axiom-associativity", "source": "field-axiom", "target": "field-associativity", "relation": "includes", "kind": "expansion" },
-    { "id": "field-axiom-identities", "source": "field-axiom", "target": "field-identities", "relation": "includes", "kind": "expansion" },
-    { "id": "field-axiom-inverses", "source": "field-axiom", "target": "field-inverses", "relation": "includes", "kind": "expansion" },
-    { "id": "field-axiom-distributivity", "source": "field-axiom", "target": "field-distributivity", "relation": "includes", "kind": "expansion" },
-    { "id": "field-closure-associativity", "source": "field-closure", "target": "field-associativity", "relation": "is required by", "kind": "prerequisite" },
-    { "id": "field-identities-inverses", "source": "field-identities", "target": "field-inverses", "relation": "is required by", "kind": "prerequisite" },
-    { "id": "field-closure-function", "source": "field-closure", "target": "real-function", "relation": "supports", "kind": "prerequisite" },
-    { "id": "field-commutativity-function", "source": "field-commutativity", "target": "real-function", "relation": "supports", "kind": "prerequisite" },
-    { "id": "field-associativity-function", "source": "field-associativity", "target": "real-function", "relation": "supports", "kind": "prerequisite" },
-    { "id": "field-identities-function", "source": "field-identities", "target": "real-function", "relation": "supports", "kind": "prerequisite" },
-    { "id": "field-inverses-function", "source": "field-inverses", "target": "real-function", "relation": "supports", "kind": "prerequisite" },
-    { "id": "field-distributivity-function", "source": "field-distributivity", "target": "real-function", "relation": "supports", "kind": "prerequisite" },
-    { "id": "order-axiom-trichotomy", "source": "order-axiom", "target": "order-trichotomy", "relation": "includes", "kind": "expansion" },
-    { "id": "order-axiom-transitivity", "source": "order-axiom", "target": "order-transitivity", "relation": "includes", "kind": "expansion" },
-    { "id": "order-axiom-addition", "source": "order-axiom", "target": "order-addition-compatibility", "relation": "includes", "kind": "expansion" },
-    { "id": "order-axiom-multiplication", "source": "order-axiom", "target": "order-multiplication-compatibility", "relation": "includes", "kind": "expansion" },
-    { "id": "order-trichotomy-function", "source": "order-trichotomy", "target": "real-function", "relation": "supports", "kind": "prerequisite" },
-    { "id": "order-transitivity-function", "source": "order-transitivity", "target": "real-function", "relation": "supports", "kind": "prerequisite" },
-    { "id": "order-addition-function", "source": "order-addition-compatibility", "target": "real-function", "relation": "supports", "kind": "prerequisite" },
-    { "id": "order-multiplication-function", "source": "order-multiplication-compatibility", "target": "real-function", "relation": "supports", "kind": "prerequisite" },
-    { "id": "function-limit", "source": "real-function", "target": "limit", "relation": "defines behavior near a point", "kind": "prerequisite" },
-    { "id": "limit-continuity", "source": "limit", "target": "continuity", "relation": "defines", "kind": "prerequisite" },
-    { "id": "limit-derivative", "source": "limit", "target": "derivative", "relation": "defines", "kind": "prerequisite" },
-    { "id": "continuity-derivative", "source": "continuity", "target": "derivative", "relation": "supports differentiability", "kind": "prerequisite" },
-    { "id": "derivative-mvt", "source": "derivative", "target": "mean-value-theorem", "relation": "enables", "kind": "prerequisite" },
-    { "id": "continuity-mvt", "source": "continuity", "target": "mean-value-theorem", "relation": "is required by", "kind": "prerequisite" },
-    { "id": "derivative-chain", "source": "derivative", "target": "chain-rule", "relation": "generalizes", "kind": "prerequisite" },
-    { "id": "derivative-partial", "source": "derivative", "target": "partial-derivative", "relation": "extends to multiple variables", "kind": "prerequisite" },
-    { "id": "chain-gradient", "source": "chain-rule", "target": "gradient", "relation": "supports composition", "kind": "prerequisite" },
-    { "id": "partial-gradient", "source": "partial-derivative", "target": "gradient", "relation": "forms components", "kind": "expansion" },
-    { "id": "gradient-optimization", "source": "gradient", "target": "constrained-optimization", "relation": "guides", "kind": "prerequisite" },
-    { "id": "derivative-taylor", "source": "derivative", "target": "taylor-series", "relation": "provides coefficients", "kind": "prerequisite" },
-    { "id": "derivative-newton", "source": "derivative", "target": "newton-method", "relation": "drives iteration", "kind": "prerequisite" },
-    { "id": "taylor-newton", "source": "taylor-series", "target": "newton-method", "relation": "provides local approximation", "kind": "prerequisite" }
+    {
+      "id": "field-axiom-closure",
+      "source": "field-axiom",
+      "target": "field-closure",
+      "relation": "includes",
+      "kind": "expansion"
+    },
+    {
+      "id": "field-axiom-commutativity",
+      "source": "field-axiom",
+      "target": "field-commutativity",
+      "relation": "includes",
+      "kind": "expansion"
+    },
+    {
+      "id": "field-axiom-associativity",
+      "source": "field-axiom",
+      "target": "field-associativity",
+      "relation": "includes",
+      "kind": "expansion"
+    },
+    {
+      "id": "field-axiom-identities",
+      "source": "field-axiom",
+      "target": "field-identities",
+      "relation": "includes",
+      "kind": "expansion"
+    },
+    {
+      "id": "field-axiom-inverses",
+      "source": "field-axiom",
+      "target": "field-inverses",
+      "relation": "includes",
+      "kind": "expansion"
+    },
+    {
+      "id": "field-axiom-distributivity",
+      "source": "field-axiom",
+      "target": "field-distributivity",
+      "relation": "includes",
+      "kind": "expansion"
+    },
+    {
+      "id": "field-closure-associativity",
+      "source": "field-closure",
+      "target": "field-associativity",
+      "relation": "is required by",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "field-identities-inverses",
+      "source": "field-identities",
+      "target": "field-inverses",
+      "relation": "is required by",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "field-closure-function",
+      "source": "field-closure",
+      "target": "real-function",
+      "relation": "provides the algebraic and order foundations of the real numbers",
+      "kind": "foundation"
+    },
+    {
+      "id": "field-commutativity-function",
+      "source": "field-commutativity",
+      "target": "real-function",
+      "relation": "provides the algebraic and order foundations of the real numbers",
+      "kind": "foundation"
+    },
+    {
+      "id": "field-associativity-function",
+      "source": "field-associativity",
+      "target": "real-function",
+      "relation": "provides the algebraic and order foundations of the real numbers",
+      "kind": "foundation"
+    },
+    {
+      "id": "field-identities-function",
+      "source": "field-identities",
+      "target": "real-function",
+      "relation": "provides the algebraic and order foundations of the real numbers",
+      "kind": "foundation"
+    },
+    {
+      "id": "field-inverses-function",
+      "source": "field-inverses",
+      "target": "real-function",
+      "relation": "provides the algebraic and order foundations of the real numbers",
+      "kind": "foundation"
+    },
+    {
+      "id": "field-distributivity-function",
+      "source": "field-distributivity",
+      "target": "real-function",
+      "relation": "provides the algebraic and order foundations of the real numbers",
+      "kind": "foundation"
+    },
+    {
+      "id": "order-axiom-trichotomy",
+      "source": "order-axiom",
+      "target": "order-trichotomy",
+      "relation": "includes",
+      "kind": "expansion"
+    },
+    {
+      "id": "order-axiom-transitivity",
+      "source": "order-axiom",
+      "target": "order-transitivity",
+      "relation": "includes",
+      "kind": "expansion"
+    },
+    {
+      "id": "order-axiom-addition",
+      "source": "order-axiom",
+      "target": "order-addition-compatibility",
+      "relation": "includes",
+      "kind": "expansion"
+    },
+    {
+      "id": "order-axiom-multiplication",
+      "source": "order-axiom",
+      "target": "order-multiplication-compatibility",
+      "relation": "includes",
+      "kind": "expansion"
+    },
+    {
+      "id": "order-trichotomy-function",
+      "source": "order-trichotomy",
+      "target": "real-function",
+      "relation": "provides the algebraic and order foundations of the real numbers",
+      "kind": "foundation"
+    },
+    {
+      "id": "order-transitivity-function",
+      "source": "order-transitivity",
+      "target": "real-function",
+      "relation": "provides the algebraic and order foundations of the real numbers",
+      "kind": "foundation"
+    },
+    {
+      "id": "order-addition-function",
+      "source": "order-addition-compatibility",
+      "target": "real-function",
+      "relation": "provides the algebraic and order foundations of the real numbers",
+      "kind": "foundation"
+    },
+    {
+      "id": "order-multiplication-function",
+      "source": "order-multiplication-compatibility",
+      "target": "real-function",
+      "relation": "provides the algebraic and order foundations of the real numbers",
+      "kind": "foundation"
+    },
+    {
+      "id": "function-limit",
+      "source": "real-function",
+      "target": "limit",
+      "relation": "defines behavior near a point",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "limit-continuity",
+      "source": "limit",
+      "target": "continuity",
+      "relation": "defines",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "limit-derivative",
+      "source": "limit",
+      "target": "derivative",
+      "relation": "defines",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "continuity-derivative",
+      "source": "continuity",
+      "target": "derivative",
+      "relation": "supports differentiability",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "derivative-mvt",
+      "source": "derivative",
+      "target": "mean-value-theorem",
+      "relation": "enables",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "continuity-mvt",
+      "source": "continuity",
+      "target": "mean-value-theorem",
+      "relation": "is required by",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "derivative-chain",
+      "source": "derivative",
+      "target": "chain-rule",
+      "relation": "generalizes",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "derivative-partial",
+      "source": "derivative",
+      "target": "partial-derivative",
+      "relation": "extends to multiple variables",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "chain-gradient",
+      "source": "chain-rule",
+      "target": "gradient",
+      "relation": "supports composition",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "partial-gradient",
+      "source": "partial-derivative",
+      "target": "gradient",
+      "relation": "forms components",
+      "kind": "expansion"
+    },
+    {
+      "id": "gradient-optimization",
+      "source": "gradient",
+      "target": "constrained-optimization",
+      "relation": "guides",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "derivative-taylor",
+      "source": "derivative",
+      "target": "taylor-series",
+      "relation": "provides coefficients",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "derivative-newton",
+      "source": "derivative",
+      "target": "newton-method",
+      "relation": "drives iteration",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "taylor-newton",
+      "source": "taylor-series",
+      "target": "newton-method",
+      "relation": "provides local approximation",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "convergence-cauchy",
+      "source": "sequence-convergence",
+      "target": "cauchy-sequence",
+      "relation": "convergence implies the Cauchy property",
+      "kind": "implication"
+    },
+    {
+      "id": "cauchy-convergence",
+      "source": "cauchy-sequence",
+      "target": "sequence-convergence",
+      "relation": "requires completeness for a general guarantee",
+      "kind": "conditional",
+      "explanation": "收斂數列一定是 Cauchy 數列，這可由三角不等式證明。反方向在完備的度量空間中成立：每個 Cauchy 數列都收斂於該空間。ℝ 是完備空間，所以實數 Cauchy 數列一定收斂；一般空間則不保證。",
+      "counterexample": "在有理數空間 ℚ 中，取 √2 的逐位小數截斷：1、1.4、1.41、1.414、…。各項都是有理數，且尾端任兩項的差可任意小，因此是 Cauchy 數列。它在 ℝ 中的唯一極限為 √2，但 √2 不屬於 ℚ，所以它在 ℚ 中不收斂。"
+    },
+    {
+      "id": "field-closure-sequence-foundation",
+      "source": "field-closure",
+      "target": "sequence",
+      "kind": "foundation",
+      "relation": "provides the algebraic and order foundations for real sequences"
+    },
+    {
+      "id": "field-commutativity-sequence-foundation",
+      "source": "field-commutativity",
+      "target": "sequence",
+      "kind": "foundation",
+      "relation": "provides the algebraic and order foundations for real sequences"
+    },
+    {
+      "id": "field-associativity-sequence-foundation",
+      "source": "field-associativity",
+      "target": "sequence",
+      "kind": "foundation",
+      "relation": "provides the algebraic and order foundations for real sequences"
+    },
+    {
+      "id": "field-identities-sequence-foundation",
+      "source": "field-identities",
+      "target": "sequence",
+      "kind": "foundation",
+      "relation": "provides the algebraic and order foundations for real sequences"
+    },
+    {
+      "id": "field-inverses-sequence-foundation",
+      "source": "field-inverses",
+      "target": "sequence",
+      "kind": "foundation",
+      "relation": "provides the algebraic and order foundations for real sequences"
+    },
+    {
+      "id": "field-distributivity-sequence-foundation",
+      "source": "field-distributivity",
+      "target": "sequence",
+      "kind": "foundation",
+      "relation": "provides the algebraic and order foundations for real sequences"
+    },
+    {
+      "id": "order-trichotomy-sequence-foundation",
+      "source": "order-trichotomy",
+      "target": "sequence",
+      "kind": "foundation",
+      "relation": "provides the algebraic and order foundations for real sequences"
+    },
+    {
+      "id": "order-transitivity-sequence-foundation",
+      "source": "order-transitivity",
+      "target": "sequence",
+      "kind": "foundation",
+      "relation": "provides the algebraic and order foundations for real sequences"
+    },
+    {
+      "id": "order-addition-compatibility-sequence-foundation",
+      "source": "order-addition-compatibility",
+      "target": "sequence",
+      "kind": "foundation",
+      "relation": "provides the algebraic and order foundations for real sequences"
+    },
+    {
+      "id": "order-multiplication-compatibility-sequence-foundation",
+      "source": "order-multiplication-compatibility",
+      "target": "sequence",
+      "kind": "foundation",
+      "relation": "provides the algebraic and order foundations for real sequences"
+    },
+    {
+      "id": "sequence-sequence-convergence",
+      "source": "sequence",
+      "target": "sequence-convergence",
+      "relation": "provides the sequence concept used in this definition",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "sequence-cauchy-sequence",
+      "source": "sequence",
+      "target": "cauchy-sequence",
+      "relation": "provides the sequence concept used in this definition",
+      "kind": "prerequisite"
+    }
   ]
 }

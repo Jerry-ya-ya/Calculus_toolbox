@@ -4,6 +4,18 @@ import { LocalMathGraph } from './math-knowledge.models';
 
 /** Lay out prerequisites below their descendants, including shared prerequisites. */
 export function layoutMathGraph(graph: LocalMathGraph): Map<string, Position> {
+  const sequenceIds = new Set(['sequence', 'cauchy-sequence', 'sequence-convergence']);
+  if (graph.nodes.some(node => sequenceIds.has(node.id))) {
+    const base = layoutMathGraph({ ...graph, nodes: graph.nodes.filter(node => !sequenceIds.has(node.id)),
+      edges: graph.edges.filter(edge => !sequenceIds.has(edge.source) && !sequenceIds.has(edge.target)) });
+    const anchor = base.get('real-function') ?? { x: 0, y: 0 };
+    const x = anchor.x - 440;
+    for (const node of graph.nodes.filter(node => sequenceIds.has(node.id))) {
+      base.set(node.id, { x: x + (node.id === 'sequence-convergence' ? 220 : 0),
+        y: anchor.y - (node.id === 'sequence' ? 0 : 220) });
+    }
+    return base;
+  }
   const fieldAxioms = new Set(graph.edges
     .filter(edge => edge.source === 'field-axiom' && edge.kind === 'expansion')
     .map(edge => edge.target));
