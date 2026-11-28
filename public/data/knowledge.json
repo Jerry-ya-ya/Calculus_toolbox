@@ -16,7 +16,7 @@
     },
     {
       "id": "field-closure",
-      "title": "封閉性",
+      "title": "Closure（封閉性）",
       "category": "property",
       "definition": "任意兩個實數相加或相乘，結果仍然是實數。",
       "latex": "\\forall a,b\\in\\mathbb{R},\\quad a+b\\in\\mathbb{R},\\quad ab\\in\\mathbb{R}",
@@ -28,7 +28,7 @@
     },
     {
       "id": "field-commutativity",
-      "title": "交換律",
+      "title": "Commutativity（交換律）",
       "category": "property",
       "definition": "加法與乘法交換兩個運算元的順序，結果不變。",
       "latex": "a+b=b+a,\\qquad ab=ba",
@@ -39,7 +39,7 @@
     },
     {
       "id": "field-associativity",
-      "title": "結合律",
+      "title": "Associativity（結合律）",
       "category": "property",
       "definition": "三個實數進行連續加法或乘法時，先計算哪一組不影響結果。",
       "latex": "(a+b)+c=a+(b+c),\\qquad (ab)c=a(bc)",
@@ -50,7 +50,7 @@
     },
     {
       "id": "field-identities",
-      "title": "單位元素",
+      "title": "Identity Elements（單位元素）",
       "category": "property",
       "definition": "實數中存在加法單位元素 0 與乘法單位元素 1，而且 0 與 1 不相等。",
       "latex": "a+0=a,\\qquad a\\cdot1=a,\\qquad 0\\ne1",
@@ -62,7 +62,7 @@
     },
     {
       "id": "field-inverses",
-      "title": "反元素",
+      "title": "Inverse Elements（反元素）",
       "category": "property",
       "definition": "每個實數都有加法反元素；每個非零實數另有乘法反元素。",
       "latex": "a+(-a)=0,\\qquad a\\ne0\\Rightarrow a\\cdot a^{-1}=1",
@@ -74,7 +74,7 @@
     },
     {
       "id": "field-distributivity",
-      "title": "分配律",
+      "title": "Distributivity（分配律）",
       "category": "property",
       "definition": "乘法對加法具有分配性，因而把兩種運算一致地連結起來。",
       "latex": "a(b+c)=ab+ac",
@@ -97,7 +97,7 @@
     },
     {
       "id": "order-trichotomy",
-      "title": "三一律",
+      "title": "Trichotomy（三一律）",
       "category": "property",
       "definition": "任意兩個實數恰好滿足小於、等於或大於三種關係中的一種。",
       "latex": "\\text{exactly one of }a<b,\\quad a=b,\\quad a>b",
@@ -108,7 +108,7 @@
     },
     {
       "id": "order-transitivity",
-      "title": "遞移性",
+      "title": "Transitivity（遞移性）",
       "category": "property",
       "definition": "若第一個實數小於第二個，且第二個小於第三個，則第一個小於第三個。",
       "latex": "a<b\\land b<c\\Rightarrow a<c",
@@ -119,7 +119,7 @@
     },
     {
       "id": "order-addition-compatibility",
-      "title": "加法保序性",
+      "title": "Additive property（加法保序性）",
       "category": "property",
       "definition": "不等式兩邊同加一個實數，大小關係保持不變。",
       "latex": "a<b\\Rightarrow a+c<b+c",
@@ -130,7 +130,7 @@
     },
     {
       "id": "order-multiplication-compatibility",
-      "title": "正乘保序性",
+      "title": "Multiply property（正乘保序性）",
       "category": "property",
       "definition": "不等式兩邊同乘一個正實數，大小關係保持不變。",
       "latex": "a<b\\land 0<c\\Rightarrow ac<bc",
@@ -141,7 +141,7 @@
     },
     {
       "id": "real-function",
-      "title": "實函數",
+      "title": "Real Function（實函數）",
       "category": "foundation",
       "definition": "實函數把定義域中的每個實數輸入，唯一對應到一個實數輸出，是微積分中描述變化關係的基本物件。",
       "latex": "f: D \\subseteq \\mathbb{R} \\to \\mathbb{R}, \\qquad x \\mapsto f(x)",
@@ -153,7 +153,7 @@
     },
     {
       "id": "limit",
-      "title": "極限",
+      "title": "Limit（極限）",
       "category": "analysis",
       "definition": "當 x 任意接近 a 時，若 f(x) 能任意接近同一個數 L，則稱 f 在 a 的極限為 L。極限描述的是靠近某點時的趨勢，不要求函數在該點有定義。",
       "latex": "\\lim_{x \\to a} f(x)=L",
@@ -165,7 +165,7 @@
     },
     {
       "id": "continuity",
-      "title": "連續性",
+      "title": "Continuity（連續性）",
       "category": "analysis",
       "definition": "函數 f 在 a 連續，表示 f(a) 有定義、a 點的極限存在，而且極限值等於函數值。",
       "latex": "\\lim_{x \\to a} f(x)=f(a)",
@@ -177,7 +177,7 @@
     },
     {
       "id": "derivative",
-      "title": "導數",
+      "title": "Derivative（導數）",
       "category": "calculus",
       "definition": "導數是函數在某點的瞬時變化率，由差商在增量趨近零時的極限定義；幾何上等於該點切線的斜率。",
       "latex": "f'(x)=\\lim_{h \\to 0}\\frac{f(x+h)-f(x)}{h}",
@@ -193,7 +193,7 @@
     },
     {
       "id": "mean-value-theorem",
-      "title": "均值定理",
+      "title": "Mean Value Theorem（均值定理）",
       "category": "theorem",
       "definition": "若 f 在閉區間 [a,b] 連續、在開區間 (a,b) 可微，則至少存在一點 c，使瞬時變化率等於整段區間的平均變化率。",
       "latex": "\\exists c \\in (a,b):\\quad f'(c)=\\frac{f(b)-f(a)}{b-a}",
@@ -205,7 +205,7 @@
     },
     {
       "id": "chain-rule",
-      "title": "鏈鎖律",
+      "title": "Chain Rule（鏈鎖律）",
       "category": "calculus",
       "definition": "複合函數的導數等於外層函數在內層輸出處的導數，乘上內層函數的導數。",
       "latex": "\\frac{d}{dx}f(g(x))=f'(g(x))g'(x)",
@@ -217,7 +217,7 @@
     },
     {
       "id": "partial-derivative",
-      "title": "偏導數",
+      "title": "Partial Derivative（偏導數）",
       "category": "multivariable",
       "definition": "多變數函數對某一變數的偏導數，是固定其他變數，只讓指定變數改變時的瞬時變化率。",
       "latex": "\\frac{\\partial f}{\\partial x_i}(\\mathbf{x})=\\lim_{h\\to0}\\frac{f(\\mathbf{x}+h\\mathbf{e}_i)-f(\\mathbf{x})}{h}",
@@ -229,7 +229,7 @@
     },
     {
       "id": "gradient",
-      "title": "梯度",
+      "title": "Gradient（梯度）",
       "category": "multivariable",
       "definition": "梯度把所有一階偏導數排列成向量。它指向函數值上升最快的方向，長度代表該方向的最大上升率。",
       "latex": "\\nabla f(\\mathbf{x})=\\left(\\frac{\\partial f}{\\partial x_1},\\ldots,\\frac{\\partial f}{\\partial x_n}\\right)",
@@ -241,7 +241,7 @@
     },
     {
       "id": "constrained-optimization",
-      "title": "限制式最佳化",
+      "title": "Constrained Optimization（限制式最佳化）",
       "category": "optimization",
       "definition": "限制式最佳化是在滿足等式或不等式限制的可行集合內，尋找目標函數最大值或最小值的問題。",
       "latex": "\\min_{\\mathbf{x}} f(\\mathbf{x})\\quad \\text{s.t.}\\quad g(\\mathbf{x})=0",
@@ -253,7 +253,7 @@
     },
     {
       "id": "taylor-series",
-      "title": "泰勒展開",
+      "title": "Taylor Expansion（泰勒展開）",
       "category": "analysis",
       "definition": "泰勒展開使用函數在單一點的各階導數，建立多項式來近似函數在該點附近的行為。",
       "latex": "f(x)=\\sum_{n=0}^{\\infty}\\frac{f^{(n)}(a)}{n!}(x-a)^n",
@@ -265,7 +265,7 @@
     },
     {
       "id": "newton-method",
-      "title": "牛頓法",
+      "title": "Newton's Method（牛頓法）",
       "category": "numerical",
       "definition": "牛頓法用目前位置的切線與 x 軸交點作為下一次近似，反覆迭代來求解非線性方程的根。",
       "latex": "x_{k+1}=x_k-\\frac{f(x_k)}{f'(x_k)}",

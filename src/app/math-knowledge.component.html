@@ -16,13 +16,6 @@
   </header>
   }
 
-  <section class="graph-controls" [attr.aria-label]="'mathKnowledge.controls.label' | translate">
-    <button class="fit-button" type="button" (click)="fitGraph()">
-      <mat-icon>center_focus_strong</mat-icon>
-      <span>{{ 'mathKnowledge.controls.fit' | translate }}</span>
-    </button>
-  </section>
-
   <div class="knowledge-workspace">
     <section class="graph-panel" [attr.aria-label]="'mathKnowledge.graph.label' | translate">
       <div class="graph-panel__bar">
@@ -33,10 +26,12 @@
           <span class="legend-expansion">{{ 'mathKnowledge.legend.expansion' | translate }}</span>
           <span class="legend-prerequisite">{{ 'mathKnowledge.legend.prerequisite' | translate }}</span>
         </div>
-        @if (localGraph) {
-          <span>{{ localGraph.nodes.length }} {{ 'mathKnowledge.stats.nodes' | translate }}</span>
-        }
+        <button class="fit-button" type="button" (click)="fitGraph()">
+          <mat-icon>center_focus_strong</mat-icon>
+          <span>{{ 'mathKnowledge.controls.fit' | translate }}</span>
+        </button>
       </div>
+      <div class="graph-viewport">
       <div #graphHost class="graph-canvas"></div>
       @if (loading) {
         <div class="graph-state">{{ 'mathKnowledge.state.loading' | translate }}</div>
@@ -44,6 +39,7 @@
       @if (errorMessage) {
         <div class="graph-state graph-state--error">{{ errorMessage | translate }}</div>
       }
+      </div>
     </section>
 
     <section class="node-inspector" aria-live="polite">

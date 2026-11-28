@@ -7,6 +7,7 @@ import { LocalMathGraph } from './math-knowledge.models';
 @Injectable()
 export class MathGraphRendererService {
   private graph?: Core;
+  private removeContextMenuHandler?: () => void;
   private focusedNodeId?: string;
   private previousViewport?: { zoom: number; pan: { x: number; y: number } };
 
@@ -17,11 +18,22 @@ export class MathGraphRendererService {
   ): void {
     this.destroy();
     const positions = layoutMathGraph(localGraph);
+    const measure = container.ownerDocument.createElement('canvas').getContext('2d');
+    if (measure) measure.font = '700 12px Arial';
+    const labelData = (title: string) => {
+      const lines = title.replace(/\s*（/, '\n（').split('\n');
+      const width = Math.max(...lines.map(line => measure?.measureText(line).width ?? line.length * 12), 1);
+      return {
+        label: lines.join('\n'),
+        labelSize: Math.min(12, 80 / width * 12),
+        centerLabelSize: Math.min(14, 98 / width * 12),
+      };
+    };
     const elements: ElementDefinition[] = [
       ...localGraph.nodes.map(node => ({
         data: {
           id: node.id,
-          label: node.title,
+          ...labelData(node.title),
           category: node.category,
           depth: node.graphDepth,
         },
@@ -58,10 +70,11 @@ export class MathGraphRendererService {
           'border-color': border,
           'label': 'data(label)',
           'color': text,
-          'font-size': 12,
+          'font-size': 'data(labelSize)',
+          'font-family': 'Arial',
           'font-weight': 700,
           'text-wrap': 'wrap',
-          'text-max-width': '80px',
+          'text-max-width': '1000px',
           'text-valign': 'center',
           'text-halign': 'center',
           'overlay-opacity': 0,
@@ -90,8 +103,7 @@ export class MathGraphRendererService {
           'border-color': accent,
           'background-color': accent,
           'color': surface,
-          'font-size': 14,
-          'text-max-width': '98px',
+          'font-size': 'data(centerLabelSize)',
           'z-index': 20,
         },
       },
@@ -151,6 +163,25 @@ export class MathGraphRendererService {
     this.graph.on('tap', 'node', event => onNodeSelected(event.target.id()));
     this.graph.on('mouseover', 'node', event => event.target.addClass('hovered'));
     this.graph.on('mouseout', 'node', event => event.target.removeClass('hovered'));
+    const graph = this.graph;
+    const zoomAt = (factor: number, position: { x: number; y: number }) => {
+      graph.stop();
+      graph.zoom({
+        level: Math.max(graph.minZoom(), Math.min(graph.maxZoom(), graph.zoom() * factor)),
+        renderedPosition: position,
+      });
+    };
+    graph.on('tap', event => {
+      if (event.target === graph && (event.originalEvent as MouseEvent)?.button !== 2) {
+        zoomAt(1.25, event.renderedPosition);
+      }
+    });
+    graph.on('cxttap', event => {
+      if (event.target === graph) zoomAt(1 / 1.25, event.renderedPosition);
+    });
+    const preventMenu = (event: Event) => event.preventDefault();
+    container.addEventListener('contextmenu', preventMenu);
+    this.removeContextMenuHandler = () => container.removeEventListener('contextmenu', preventMenu);
   }
 
   fit(): void {
@@ -217,6 +248,8 @@ export class MathGraphRendererService {
   }
 
   destroy(): void {
+    this.removeContextMenuHandler?.();
+    this.removeContextMenuHandler = undefined;
     this.graph?.destroy();
     this.graph = undefined;
     this.focusedNodeId = undefined;

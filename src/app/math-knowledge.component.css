@@ -253,3 +253,11 @@
   .math-knowledge-page.embedded { padding: 0; }
   .graph-panel { min-height: 460px; }
 }
+
+/* Let the navigation row wrap without covering the graph. */
+.graph-panel { display: flex; flex-direction: column; }
+.graph-panel__bar { flex-wrap: wrap; flex-direction: row; align-items: center; }
+.graph-panel__bar .fit-button { width: auto; min-height: 34px; white-space: nowrap; margin-left: auto; }
+.graph-viewport { position: relative; flex: 1; min-height: 350px; }
+.graph-viewport .graph-canvas,
+.graph-viewport .graph-state { inset: 0; }
