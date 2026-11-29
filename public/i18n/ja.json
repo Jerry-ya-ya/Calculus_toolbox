@@ -39,7 +39,8 @@
       "definition": "完全な定義",
       "formula": "数学的定義",
       "symbols": "記号ガイド",
-      "visualization": "インタラクティブ図解"
+      "visualization": "インタラクティブ図解",
+      "rigorousDefinition": "ε–δ による厳密な定義"
     }
   }
 }

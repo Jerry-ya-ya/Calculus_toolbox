@@ -39,7 +39,8 @@
       "definition": "전체 정의",
       "formula": "수학적 정의",
       "symbols": "기호 안내",
-      "visualization": "인터랙티브 시각 자료"
+      "visualization": "인터랙티브 시각 자료",
+      "rigorousDefinition": "ε–δ 엄밀한 정의"
     }
   }
 }

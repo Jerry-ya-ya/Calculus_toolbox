@@ -33,11 +33,19 @@ export class MathGraphRendererService {
     if (measure) measure.font = '700 12px Arial';
     const labelData = (title: string) => {
       const lines = title.replace(/\s*（/, '\n（').split('\n');
-      const width = Math.max(...lines.map(line => measure?.measureText(line).width ?? line.length * 12), 1);
+      const width = Math.max(...lines.map(line => {
+        if (!measure) return line.length * 12;
+        const metrics = measure.measureText(line);
+        return Math.max(metrics.width,
+          Math.abs(metrics.actualBoundingBoxLeft) + Math.abs(metrics.actualBoundingBoxRight));
+      }), 1);
+      // Use whole pixel sizes and leave extra room for glyph overhangs and
+      // canvas text rasterisation when switching to the selected style.
+      const fitFont = (maximum: number, availableWidth: number) =>
+        Math.max(1, Math.floor(Math.min(maximum, availableWidth / width * 12)));
       return {
         label: lines.join('\n'),
-        labelSize: Math.min(12, 80 / width * 12),
-        centerLabelSize: Math.min(14, 98 / width * 12),
+        labelSize: fitFont(12, 74),
       };
     };
     const elements: ElementDefinition[] = [
@@ -116,7 +124,8 @@ export class MathGraphRendererService {
           'border-color': accent,
           'background-color': accent,
           'color': surface,
-          'font-size': 'data(centerLabelSize)',
+          // Keep label metrics unchanged across selection. The camera zoom
+          // enlarges the text without switching its cached canvas dimensions.
           'z-index': 20,
         },
       },

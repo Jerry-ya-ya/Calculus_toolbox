@@ -19,6 +19,10 @@ for (const node of dataset.nodes) {
   for (const field of ['title', 'category', 'definition', 'latex', 'simpleExplanation']) {
     assert.equal(typeof node[field], 'string', 'Missing node field ' + field);
   }
+  if (node.rigorousDefinition !== undefined || node.rigorousLatex !== undefined) {
+    assert.ok(typeof node.rigorousDefinition === 'string' && node.rigorousDefinition.length > 0);
+    assert.ok(typeof node.rigorousLatex === 'string' && node.rigorousLatex.length > 0);
+  }
   assert.ok(Array.isArray(node.symbolDefinitions));
   for (const symbol of node.symbolDefinitions) {
     for (const field of ['symbol', 'latex', 'description']) assert.equal(typeof symbol[field], 'string');

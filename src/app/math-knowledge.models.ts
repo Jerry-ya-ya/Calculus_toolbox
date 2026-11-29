@@ -17,6 +17,8 @@ export interface MathKnowledgeNode {
   category: string;
   definition: string;
   latex: string;
+  rigorousDefinition?: string;
+  rigorousLatex?: string;
   simpleExplanation: string;
   symbolDefinitions: MathSymbolDefinition[];
   visualization?: MathVisualizationDefinition;

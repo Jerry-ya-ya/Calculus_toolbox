@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 8,
   "defaultCenter": "gradient",
   "nodes": [
     {
@@ -245,7 +245,9 @@
           "latex": "L",
           "description": "函數值所接近的極限值。"
         }
-      ]
+      ],
+      "rigorousDefinition": "設 f:D→ℝ，a 是 D 的聚點。對每個 ε>0，存在 δ>0，使所有 x∈D 且 0<|x−a|<δ 時，皆有 |f(x)−L|<ε；這時 f(x) 在 x 趨近 a 時的極限是 L。條件 0<|x−a| 排除 x=a，因此不要求 f(a) 有定義。",
+      "rigorousLatex": "\\forall\\varepsilon>0\\;\\exists\\delta>0\\;\\forall x\\in D:\\quad 0<|x-a|<\\delta\\ \\Longrightarrow\\ |f(x)-L|<\\varepsilon"
     },
     {
       "id": "continuity",
@@ -253,7 +255,7 @@
       "category": "analysis",
       "definition": "函數 f 在 a 連續，表示 f(a) 有定義、a 點的極限存在，而且極限值等於函數值。",
       "latex": "\\lim_{x \\to a} f(x)=f(a)",
-      "simpleExplanation": "在這個點附近畫函數圖形時，不需要把筆抬起來。",
+      "simpleExplanation": "在這個點附近畫函數圖形時，不需要把筆抬起來，或者說線條沒有間斷。",
       "symbolDefinitions": [
         {
           "symbol": "f(a)",
@@ -265,7 +267,9 @@
           "latex": "\\lim_{x \\to a}",
           "description": "從 a 附近觀察函數的趨勢。"
         }
-      ]
+      ],
+      "rigorousDefinition": "設 f:D→ℝ 且 a∈D。對每個 ε>0，存在 δ>0，使所有 x∈D 且 |x−a|<δ 時，皆有 |f(x)−f(a)|<ε；這時 f 在 a 連續。這裡允許 x=a，也要求 f(a) 已有定義。",
+      "rigorousLatex": "\\forall\\varepsilon>0\\;\\exists\\delta>0\\;\\forall x\\in D:\\quad |x-a|<\\delta\\ \\Longrightarrow\\ |f(x)-f(a)|<\\varepsilon"
     },
     {
       "id": "derivative",
@@ -477,7 +481,7 @@
       "category": "definition",
       "definition": "在度量空間 (X,d) 中，若存在 L∈X，使任意 ε>0 都有 N，且 n≥N 時 d(x_n,L)<ε，則數列收斂到 L。",
       "latex": "\\exists L\\in X\\;\\forall\\varepsilon>0\\;\\exists N\\;\\forall n\\geq N:\\ d(x_n,L)<\\varepsilon",
-      "simpleExplanation": "數列的項越來越接近空間內的一個固定極限。任何收斂數列都是 Cauchy 數列。",
+      "simpleExplanation": "一開始沒有辦法明顯的看到數列聚集，但是隨著 n 的增加，數列的項越來越接近空間內的一個固定極限。任何收斂數列都是 Cauchy 數列。",
       "symbolDefinitions": [
         {
           "symbol": "X",
@@ -488,6 +492,146 @@
           "symbol": "d",
           "latex": "d(x,y)",
           "description": "空間中兩個元素的距離；在實數中是 |x−y|。"
+        }
+      ]
+    },
+    {
+      "id": "set",
+      "title": "Set（集合）",
+      "category": "definition",
+      "definition": "集合是具有明確成員判定的一群物件；在此以 X 表示討論的空間，A⊆X 表示 A 的元素都屬於 X。",
+      "latex": "A\\subseteq X",
+      "simpleExplanation": "用一個範圍收集符合條件的元素。",
+      "symbolDefinitions": [
+        {
+          "symbol": "A",
+          "latex": "A",
+          "description": "X 的子集合。"
+        },
+        {
+          "symbol": "X",
+          "latex": "X",
+          "description": "討論的全集或空間。"
+        }
+      ]
+    },
+    {
+      "id": "closed-set",
+      "title": "Closed Set（閉集）",
+      "category": "definition",
+      "definition": "在度量空間 (X,d) 中，若集合 A 的補集 X\\A 是開集，則 A 為閉集；等價地，A 包含其所有位於 X 中的極限點。",
+      "latex": "A\\text{ closed}\\iff X\\setminus A\\text{ open}",
+      "simpleExplanation": "集合之外的部分是開的；在此空間內，集合不漏掉自己的極限點。",
+      "symbolDefinitions": [
+        {
+          "symbol": "A",
+          "latex": "A",
+          "description": "X 的子集合。"
+        },
+        {
+          "symbol": "X",
+          "latex": "X",
+          "description": "所在的度量空間。"
+        }
+      ]
+    },
+    {
+      "id": "open-set",
+      "title": "Open Set（開集）",
+      "category": "definition",
+      "definition": "在度量空間 (X,d) 中，若 A 的每個點 x 都有某個半徑 r>0，使開球 B_r(x) 完全包含於 A，則 A 為開集。",
+      "latex": "\\forall x\\in A\\;\\exists r>0:\\ B_r(x)\\subseteq A",
+      "simpleExplanation": "集合內每個點周圍都留得出一小塊完全在集合內的空間，也就是不包含邊界。",
+      "symbolDefinitions": [
+        {
+          "symbol": "A",
+          "latex": "A",
+          "description": "X 的子集合。"
+        },
+        {
+          "symbol": "B_r(x)",
+          "latex": "B_r(x)",
+          "description": "以 x 為中心、半徑 r 的開球。"
+        }
+      ]
+    },
+    {
+      "id": "compact-set",
+      "title": "Compact Set（緊緻集）",
+      "category": "definition",
+      "definition": "集合 K⊆X 若對每個覆蓋 K 的開集合，都能挑出有限多個開覆蓋 K，則稱 K 為緊緻集。",
+      "latex": "K\\subseteq\\bigcup_{i\\in I}U_i\\implies\\exists i_1,\\ldots,i_n:\\ K\\subseteq\\bigcup_{j=1}^{n}U_{i_j}",
+      "simpleExplanation": "任意開集覆蓋都能縮減成有限個開集。",
+      "symbolDefinitions": [
+        {
+          "symbol": "K",
+          "latex": "K",
+          "description": "待判定是否緊緻的集合。"
+        },
+        {
+          "symbol": "U_i",
+          "latex": "U_i",
+          "description": "覆蓋 K 的開集。"
+        }
+      ]
+    },
+    {
+      "id": "ball",
+      "title": "Ball（球）",
+      "category": "definition",
+      "definition": "在度量空間 (X,d) 中，以 x 為中心、r>0 為半徑，依距離條件形成的點集稱為球；嚴格小於 r 是開球，小於或等於 r 是閉球。",
+      "latex": "B_r(x)=\\{y:d(x,y)<r\\},\\quad\\overline B_r(x)=\\{y:d(x,y)\\le r\\}",
+      "simpleExplanation": "用距離圈出中心附近的點，是否包含邊界決定開球或閉球。",
+      "symbolDefinitions": [
+        {
+          "symbol": "X",
+          "latex": "X",
+          "description": "所討論的度量空間。"
+        },
+        {
+          "symbol": "d",
+          "latex": "d(x,y)",
+          "description": "空間中兩點的距離。"
+        }
+      ]
+    },
+    {
+      "id": "open-ball",
+      "title": "Open Ball（開球）",
+      "category": "definition",
+      "definition": "在度量空間 (X,d) 中，中心 x、半徑 r>0 的開球由所有與 x 的距離嚴格小於 r 的點組成。",
+      "latex": "B_r(x)=\\{y\\in X:d(x,y)<r\\}",
+      "simpleExplanation": "只取半徑範圍內的點，不含距離恰好等於 r 的邊界。",
+      "symbolDefinitions": [
+        {
+          "symbol": "X",
+          "latex": "X",
+          "description": "所討論的度量空間。"
+        },
+        {
+          "symbol": "d",
+          "latex": "d(x,y)",
+          "description": "空間中兩點的距離。"
+        }
+      ]
+    },
+    {
+      "id": "closed-ball",
+      "title": "Closed Ball（閉球）",
+      "category": "definition",
+      "definition": "在度量空間 (X,d) 中，中心 x、半徑 r>0 的閉球由所有與 x 的距離小於或等於 r 的點組成。",
+      "latex": "\\overline B_r(x)=\\{y\\in X:d(x,y)\\le r\\}",
+      "simpleExplanation": "取半徑範圍內的點，也包含距離恰好等於 r 的邊界。",
+      "symbolDefinitions": [
+        {
+          "symbol": "X",
+          "latex": "X",
+          "description": "所討論的度量空間。"
+        },
+        {
+          "symbol": "d",
+          "latex": "d(x,y)",
+          "description": "空間中兩點的距離。"
         }
       ]
     }
@@ -844,6 +988,48 @@
       "target": "cauchy-sequence",
       "relation": "provides the sequence concept used in this definition",
       "kind": "prerequisite"
+    },
+    {
+      "id": "set-closed-set",
+      "source": "set",
+      "target": "closed-set",
+      "relation": "includes concept",
+      "kind": "expansion"
+    },
+    {
+      "id": "set-open-set",
+      "source": "set",
+      "target": "open-set",
+      "relation": "includes concept",
+      "kind": "expansion"
+    },
+    {
+      "id": "set-compact-set",
+      "source": "set",
+      "target": "compact-set",
+      "relation": "includes concept",
+      "kind": "expansion"
+    },
+    {
+      "id": "set-ball",
+      "source": "set",
+      "target": "ball",
+      "relation": "includes concept",
+      "kind": "expansion"
+    },
+    {
+      "id": "ball-open-ball",
+      "source": "ball",
+      "target": "open-ball",
+      "relation": "includes concept",
+      "kind": "expansion"
+    },
+    {
+      "id": "ball-closed-ball",
+      "source": "ball",
+      "target": "closed-ball",
+      "relation": "includes concept",
+      "kind": "expansion"
     }
   ]
 }

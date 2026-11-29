@@ -39,7 +39,8 @@
       "definition": "完整定義",
       "formula": "數學定義",
       "symbols": "符號說明",
-      "visualization": "互動圖解"
+      "visualization": "互動圖解",
+      "rigorousDefinition": "ε–δ 嚴格定義"
     }
   }
 }

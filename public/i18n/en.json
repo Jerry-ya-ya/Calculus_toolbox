@@ -39,7 +39,8 @@
       "definition": "Full definition",
       "formula": "Mathematical definition",
       "symbols": "Symbol guide",
-      "visualization": "Interactive visual"
+      "visualization": "Interactive visual",
+      "rigorousDefinition": "Rigorous ε–δ definition"
     }
   }
 }

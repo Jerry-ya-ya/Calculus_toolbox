@@ -75,6 +75,13 @@
             <section class="formula-section">
               <h3>{{ 'mathKnowledge.details.formula' | translate }}</h3>
               <div class="formula" [innerHTML]="renderFormula(selectedNode.latex)"></div>
+              @if (selectedNode.rigorousLatex && selectedNode.rigorousDefinition) {
+                <div class="rigorous-definition">
+                  <h4>{{ 'mathKnowledge.details.rigorousDefinition' | translate }}</h4>
+                  <p>{{ selectedNode.rigorousDefinition }}</p>
+                  <div class="formula" [innerHTML]="renderFormula(selectedNode.rigorousLatex)"></div>
+                </div>
+              }
             </section>
 
             <section>
