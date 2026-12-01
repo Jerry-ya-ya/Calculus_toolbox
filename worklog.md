@@ -11,3 +11,7 @@
 - Add bilingual concept labels, fit graph labels to nodes, enable canvas click zoom controls, and move graph controls into a responsive graph header.
 
 - Add sequence, convergence, and Cauchy concepts with conditional and foundational graph relations, interactive relation explanations, improved edge layout, and node authoring guidance.
+
+## 2026/11/29
+
+- Add set, open and closed set, compact set, and ball concepts, rigorous epsilon-delta definitions for limits and continuity, and stable graph label sizing.

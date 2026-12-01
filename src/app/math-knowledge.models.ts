@@ -7,7 +7,7 @@ export interface MathSymbolDefinition {
 }
 
 export interface MathVisualizationDefinition {
-  type: 'derivative-tangent';
+  type: 'derivative-tangent' | 'epsilon-delta-search' | 'uniform-continuity';
   caption: string;
 }
 

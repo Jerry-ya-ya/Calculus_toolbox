@@ -10,6 +10,7 @@ import {
   ViewChild,
   ViewContainerRef,
   ElementRef,
+  Type,
 } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { renderToString } from 'katex';
@@ -134,14 +135,16 @@ export class MathKnowledgeComponent implements OnInit, AfterViewInit, OnDestroy 
     const visualization = this.selectedNode?.visualization;
     if (!visualization) return;
     try {
-      const { DerivativeVisualizerComponent } = await import(
-        './visualizations/derivative-visualizer.component'
-      );
+      const componentType: Type<{ caption: string }> = visualization.type === 'epsilon-delta-search'
+        ? (await import('./visualizations/epsilon-delta-visualizer.component')).EpsilonDeltaVisualizerComponent
+        : visualization.type === 'uniform-continuity'
+          ? (await import('./visualizations/uniform-continuity-visualizer.component')).UniformContinuityVisualizerComponent
+          : (await import('./visualizations/derivative-visualizer.component')).DerivativeVisualizerComponent;
       if (version !== this.visualizationVersion || !this.detailsExpanded) {
         return;
       }
       this.changeDetector.detectChanges();
-      const component = this.visualizationHost?.createComponent(DerivativeVisualizerComponent);
+      const component = this.visualizationHost?.createComponent(componentType);
       component?.setInput('caption', visualization.caption);
     } finally {
       if (version === this.visualizationVersion) {

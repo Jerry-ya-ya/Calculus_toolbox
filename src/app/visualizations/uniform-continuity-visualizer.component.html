@@ -1,0 +1,18 @@
+<div class="epsilon-delta-visualizer">
+  <canvas #canvas aria-label="一致連續掃描：固定 epsilon 觀察 x 平方的局部 delta，或固定 delta 觀察根號函數的局部 epsilon"></canvas>
+  <div class="controls mode-controls">
+    <button type="button" (click)="toggleAnimation()">{{ running ? '暫停' : '播放' }}</button>
+    <label>
+      <span>固定</span>
+      <select [value]="fixed" (change)="setFixed($any($event.target).value)" aria-label="選擇固定 epsilon 或 delta">
+        <option value="epsilon">ε</option>
+        <option value="delta">δ</option>
+      </select>
+    </label>
+  </div>
+  <p class="status">{{ functionLabel }} · ε = {{ epsilon.toFixed(3) }} · δ = {{ delta.toFixed(3) }} · 掃描中心 a = {{ center.toFixed(2) }}</p>
+  <p>{{ fixed === 'epsilon'
+    ? '局部可用的 δ 隨位置變動；全區間可共用 δ = ' + globalDelta.toFixed(3) + '。'
+    : '局部所需的 ε 隨位置變動；全區間可共用 ε > ' + globalEpsilon.toFixed(3) + '。此模式是反向觀察，定義仍先給 ε。' }}</p>
+  <p>{{ caption }}</p>
+</div>

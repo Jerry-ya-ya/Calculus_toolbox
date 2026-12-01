@@ -86,4 +86,19 @@ describe('math graph hierarchy', () => {
     expect(positions.get('field-closure')!.x)
       .toBeLessThan(positions.get('field-associativity')!.x);
   });
+
+  it('places the epsilon-delta and uniform continuity concepts beside continuity', () => {
+    const published = publishedDataset as MathKnowledgeDataset;
+    expect(published.edges.find(edge => edge.id === 'continuity-uniform-continuity'))
+      .toMatchObject({ source: 'continuity', target: 'uniform-continuity', kind: 'prerequisite' });
+    const graph = traversal.createCompleteGraph(published, 'continuity');
+    const positions = layoutMathGraph(graph);
+    const epsilonDelta = positions.get('epsilon-delta')!;
+    const continuity = positions.get('continuity')!;
+    const uniform = positions.get('uniform-continuity')!;
+    expect(epsilonDelta.y).toBe(continuity.y);
+    expect(uniform.y).toBe(continuity.y);
+    expect(epsilonDelta.x).toBeLessThan(continuity.x);
+    expect(continuity.x).toBeLessThan(uniform.x);
+  });
 });

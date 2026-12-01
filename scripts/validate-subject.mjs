@@ -28,7 +28,7 @@ for (const node of dataset.nodes) {
     for (const field of ['symbol', 'latex', 'description']) assert.equal(typeof symbol[field], 'string');
   }
   if (node.visualization) {
-    assert.equal(node.visualization.type, 'derivative-tangent', 'Register new visualization types before using them');
+    assert.ok(['derivative-tangent', 'epsilon-delta-search', 'uniform-continuity'].includes(node.visualization.type), 'Register new visualization types before using them');
     assert.equal(typeof node.visualization.caption, 'string');
   }
 }

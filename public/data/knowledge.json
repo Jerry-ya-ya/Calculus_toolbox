@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 10,
   "defaultCenter": "gradient",
   "nodes": [
     {
@@ -634,6 +634,74 @@
           "description": "空間中兩點的距離。"
         }
       ]
+    },
+    {
+      "id": "epsilon-delta",
+      "title": "Epsilon–Delta（ε–δ 定義）",
+      "category": "definition",
+      "definition": "對實函數 f:D→ℝ，在 a 附近的極限條件是：每給定任意小的輸出容許誤差 ε>0，都能找到輸入距離 δ>0，使定義域內所有滿足 0<|x−a|<δ 的 x 都有 |f(x)−L|<ε。連續性使用相同的量詞順序，並令 L=f(a)、要求 a∈D。",
+      "latex": "\\forall\\varepsilon>0\\;\\exists\\delta>0:\\quad 0<|x-a|<\\delta\\Longrightarrow |f(x)-L|<\\varepsilon",
+      "simpleExplanation": "先在輸出軸選一個 ε 範圍，再找足夠小的 δ 範圍，使附近的整段曲線都落在 ε 範圍內。",
+      "symbolDefinitions": [
+        {
+          "symbol": "ε",
+          "latex": "\\varepsilon",
+          "description": "輸出值與極限 L 允許的正距離；由檢驗者先指定。"
+        },
+        {
+          "symbol": "δ",
+          "latex": "\\delta",
+          "description": "依 ε 選出的正輸入距離；必須涵蓋範圍內的每個 x。"
+        },
+        {
+          "symbol": "a",
+          "latex": "a",
+          "description": "輸入靠近的點；討論極限時需為定義域的聚點。"
+        },
+        {
+          "symbol": "L",
+          "latex": "L",
+          "description": "函數值要靠近的極限；連續時 L=f(a)。"
+        }
+      ],
+      "visualization": {
+        "type": "epsilon-delta-search",
+        "caption": "示意圖的搜尋方框會在水平 δ 範圍與垂直 ε 範圍移動、伸縮，幫助辨認兩種容許範圍；不檢驗特定函數是否滿足極限條件。"
+      }
+    },
+    {
+      "id": "uniform-continuity",
+      "title": "Uniform Continuity（一致連續性）",
+      "category": "analysis",
+      "definition": "函數 f:D→ℝ 在 D 上一致連續，是指對每個 ε>0，都存在一個 δ>0，使 D 中任何兩點 x、y 只要距離小於 δ，函數值的距離便小於 ε。同一個 δ 必須對整個 D 有效，不能隨所選位置改變。",
+      "latex": "\\forall\\varepsilon>0\\;\\exists\\delta>0\\;\\forall x,y\\in D:\\quad |x-y|<\\delta\\Longrightarrow |f(x)-f(y)|<\\varepsilon",
+      "simpleExplanation": "先決定輸出容許差 ε，再找一個全域共用的輸入距離 δ；不論掃描到哪裡都沿用它。",
+      "symbolDefinitions": [
+        {
+          "symbol": "D",
+          "latex": "D",
+          "description": "函數的一致連續性所檢查的整個定義域。"
+        },
+        {
+          "symbol": "ε",
+          "latex": "\\varepsilon",
+          "description": "任意指定的正輸出容許差。"
+        },
+        {
+          "symbol": "δ",
+          "latex": "\\delta",
+          "description": "只依 ε 選擇、對整個 D 共用的正輸入距離。"
+        },
+        {
+          "symbol": "x,y",
+          "latex": "x,y",
+          "description": "定義域 D 中任意兩點。"
+        }
+      ],
+      "visualization": {
+        "type": "uniform-continuity",
+        "caption": "固定 ε 使用 f(x)=x²，比較不同位置的局部 δ 與全域共用界限；固定 δ 使用 f(x)=√x，比較局部 ε 與全域輸出界限。"
+      }
     }
   ],
   "edges": [
@@ -1030,6 +1098,27 @@
       "target": "closed-ball",
       "relation": "includes concept",
       "kind": "expansion"
+    },
+    {
+      "id": "epsilon-delta-limit",
+      "source": "epsilon-delta",
+      "target": "limit",
+      "relation": "formalizes the limit definition",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "epsilon-delta-continuity",
+      "source": "epsilon-delta",
+      "target": "continuity",
+      "relation": "formalizes continuity at a point",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "continuity-uniform-continuity",
+      "source": "continuity",
+      "target": "uniform-continuity",
+      "relation": "introduces uniform continuity as a stronger condition",
+      "kind": "prerequisite"
     }
   ]
 }

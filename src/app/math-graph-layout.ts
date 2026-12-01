@@ -88,5 +88,29 @@ export function layoutMathGraph(graph: LocalMathGraph): Map<string, Position> {
     layer.forEach((id, index) => positions.get(id)!.x = placed[index] + offset);
   }
 
+  // These related concepts share a visual row even though their edges express
+  // different roles: a definition and a later conceptual extension.
+  const continuity = positions.get('continuity');
+  if (continuity) {
+    const peers = ['epsilon-delta', 'uniform-continuity'].filter(id => positions.has(id));
+    if (peers.length) {
+      const row = [...positions].filter(([id, position]) =>
+        position.y === continuity.y && !peers.includes(id))
+        .sort((a, b) => a[1].x - b[1].x)
+        .map(([id]) => id);
+      const index = row.indexOf('continuity');
+      if (index >= 0) {
+        if (peers.includes('epsilon-delta')) row.splice(index, 0, 'epsilon-delta');
+        row.splice(row.indexOf('continuity') + 1, 0,
+          ...peers.filter(id => id === 'uniform-continuity'));
+        const center = (row.length - 1) / 2;
+        row.forEach((id, position) => positions.set(id, {
+          x: (position - center) * 180,
+          y: continuity.y,
+        }));
+      }
+    }
+  }
+
   return positions;
 }
