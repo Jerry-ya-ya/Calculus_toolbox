@@ -15,3 +15,7 @@
 ## 2026/11/29
 
 - Add set, open and closed set, compact set, and ball concepts, rigorous epsilon-delta definitions for limits and continuity, and stable graph label sizing.
+
+## 2026/12/02
+
+- Add epsilon-delta and uniform continuity concepts with interactive visualizers, register their visualization types, and align the new graph nodes beside continuity.

@@ -516,6 +516,56 @@
       ]
     },
     {
+      "id": "upper-bound",
+      "title": "Upper Bound（上界）",
+      "category": "definition",
+      "definition": "設 A 為實數集合。若實數 M 滿足對每個 a∈A 都有 a≤M，則 M 是 A 的上界；上界不必屬於 A。空集合的每個實數都是上界。",
+      "latex": "M\\text{ is an upper bound of }A\\iff\\forall a\\in A,\\ a\\le M",
+      "simpleExplanation": "集合裡沒有元素超過 M；M 可以在集合外，而且通常不只一個。",
+      "symbolDefinitions": [
+        { "symbol": "A", "latex": "A\\subseteq\\mathbb{R}", "description": "所討論的實數集合。" },
+        { "symbol": "M", "latex": "M\\in\\mathbb{R}", "description": "候選上界。" }
+      ]
+    },
+    {
+      "id": "supremum",
+      "title": "Supremum（最小上界）",
+      "category": "definition",
+      "definition": "設 A 為非空且有上界的實數集合。若 s 是 A 的上界，且 s 不大於 A 的任何其他上界，則 s 是 A 的最小上界，記為 sup A。它不一定屬於 A。",
+      "latex": "s=\\sup A\\iff (\\forall a\\in A,\\ a\\le s)\\land(\\forall M\\text{ upper bound of }A,\\ s\\le M)",
+      "simpleExplanation": "所有能蓋住 A 的上界之中，選最低的那一個；它可以不是集合成員。",
+      "symbolDefinitions": [
+        { "symbol": "A", "latex": "A\\subseteq\\mathbb{R}", "description": "非空且有上界的實數集合。" },
+        { "symbol": "s", "latex": "s=\\sup A", "description": "A 的最小上界。" },
+        { "symbol": "M", "latex": "M", "description": "A 的任意上界。" }
+      ]
+    },
+    {
+      "id": "lower-bound",
+      "title": "Lower Bound（下界）",
+      "category": "definition",
+      "definition": "設 A 為實數集合。若實數 m 滿足對每個 a∈A 都有 m≤a，則 m 是 A 的下界；下界不必屬於 A。空集合的每個實數都是下界。",
+      "latex": "m\\text{ is a lower bound of }A\\iff\\forall a\\in A,\\ m\\le a",
+      "simpleExplanation": "集合裡沒有元素低於 m；m 可以在集合外，而且通常不只一個。",
+      "symbolDefinitions": [
+        { "symbol": "A", "latex": "A\\subseteq\\mathbb{R}", "description": "所討論的實數集合。" },
+        { "symbol": "m", "latex": "m\\in\\mathbb{R}", "description": "候選下界。" }
+      ]
+    },
+    {
+      "id": "infimum",
+      "title": "Infimum（最大下界）",
+      "category": "definition",
+      "definition": "設 A 為非空且有下界的實數集合。若 i 是 A 的下界，且 i 不小於 A 的任何其他下界，則 i 是 A 的最大下界，記為 inf A。它不一定屬於 A。",
+      "latex": "i=\\inf A\\iff (\\forall a\\in A,\\ i\\le a)\\land(\\forall m\\text{ lower bound of }A,\\ m\\le i)",
+      "simpleExplanation": "所有能托住 A 的下界之中，選最高的那一個；它可以不是集合成員。",
+      "symbolDefinitions": [
+        { "symbol": "A", "latex": "A\\subseteq\\mathbb{R}", "description": "非空且有下界的實數集合。" },
+        { "symbol": "i", "latex": "i=\\inf A", "description": "A 的最大下界。" },
+        { "symbol": "m", "latex": "m", "description": "A 的任意下界。" }
+      ]
+    },
+    {
       "id": "closed-set",
       "title": "Closed Set（閉集）",
       "category": "definition",
@@ -1055,6 +1105,34 @@
       "source": "sequence",
       "target": "cauchy-sequence",
       "relation": "provides the sequence concept used in this definition",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "set-upper-bound",
+      "source": "set",
+      "target": "upper-bound",
+      "relation": "provides the set whose elements are bounded above",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "upper-bound-supremum",
+      "source": "upper-bound",
+      "target": "supremum",
+      "relation": "defines the least of the upper bounds",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "set-lower-bound",
+      "source": "set",
+      "target": "lower-bound",
+      "relation": "provides the set whose elements are bounded below",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "lower-bound-infimum",
+      "source": "lower-bound",
+      "target": "infimum",
+      "relation": "defines the greatest of the lower bounds",
       "kind": "prerequisite"
     },
     {
