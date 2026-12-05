@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "defaultCenter": "gradient",
   "nodes": [
     {
@@ -513,6 +513,77 @@
           "latex": "X",
           "description": "討論的全集或空間。"
         }
+      ]
+    },
+    {
+      "id": "natural-numbers",
+      "title": "Natural Numbers（自然數 ℕ）",
+      "category": "definition",
+      "definition": "此處約定自然數從 1 開始，即 ℕ={1,2,3,…}，用於計數。有些教材將 0 也納入 ℕ；需要包含 0 時可明寫 ℕ₀={0,1,2,…}。",
+      "latex": "\\mathbb{N}=\\{1,2,3,\\ldots\\}",
+      "simpleExplanation": "從 1 開始逐一數物件時使用的數。",
+      "symbolDefinitions": [
+        { "symbol": "ℕ", "latex": "\\mathbb{N}", "description": "本圖採用不含 0 的自然數集合。" },
+        { "symbol": "ℕ₀", "latex": "\\mathbb{N}_0", "description": "含 0 的非負整數集合。" }
+      ]
+    },
+    {
+      "id": "integers",
+      "title": "Integers（整數 ℤ）",
+      "category": "definition",
+      "definition": "整數包含負整數、0 與正整數；自然數是整數的一部分。",
+      "latex": "\\mathbb{Z}=\\{\\ldots,-2,-1,0,1,2,\\ldots\\}",
+      "simpleExplanation": "把計數用的正整數向 0 和負方向擴充。",
+      "symbolDefinitions": [
+        { "symbol": "ℤ", "latex": "\\mathbb{Z}", "description": "所有整數形成的集合。" }
+      ]
+    },
+    {
+      "id": "rational-numbers",
+      "title": "Rational Numbers（有理數 ℚ）",
+      "category": "definition",
+      "definition": "有理數是可寫成兩個整數的商 p/q 的數，其中分母 q 不為 0；每個整數都可寫成 p/1。",
+      "latex": "\\mathbb{Q}=\\left\\{\\frac{p}{q}:p,q\\in\\mathbb{Z},\\ q\\ne0\\right\\}",
+      "simpleExplanation": "能表示成整數分數的數，包含整數與有限或循環小數。",
+      "symbolDefinitions": [
+        { "symbol": "ℚ", "latex": "\\mathbb{Q}", "description": "所有有理數形成的集合。" },
+        { "symbol": "p, q", "latex": "p,q\\in\\mathbb{Z}", "description": "分子與分母皆為整數，且 q 不為 0。" }
+      ]
+    },
+    {
+      "id": "irrational-numbers",
+      "title": "Irrational Numbers（無理數）",
+      "category": "definition",
+      "definition": "無理數是無法寫成整數比 p/q（q≠0）的實數，即 ℝ 中不屬於 ℚ 的數，例如 √2 與 π。",
+      "latex": "\\mathbb{R}\\setminus\\mathbb{Q}=\\{x\\in\\mathbb{R}:x\\notin\\mathbb{Q}\\}",
+      "simpleExplanation": "無法用兩個整數相除精確表示的實數。",
+      "symbolDefinitions": [
+        { "symbol": "ℝ∖ℚ", "latex": "\\mathbb{R}\\setminus\\mathbb{Q}", "description": "實數中排除所有有理數後的集合。" }
+      ]
+    },
+    {
+      "id": "real-numbers",
+      "title": "Real Numbers（實數 ℝ）",
+      "category": "definition",
+      "definition": "實數由有理數與無理數組成，可對應到數線上的點；這兩部分互不重疊。",
+      "latex": "\\mathbb{R}=\\mathbb{Q}\\cup(\\mathbb{R}\\setminus\\mathbb{Q})",
+      "simpleExplanation": "數線上的所有數，包含分數與無法寫成分數的數。",
+      "symbolDefinitions": [
+        { "symbol": "ℝ", "latex": "\\mathbb{R}", "description": "所有實數形成的集合。" },
+        { "symbol": "∪", "latex": "\\cup", "description": "兩個集合的聯集。" }
+      ]
+    },
+    {
+      "id": "complex-numbers",
+      "title": "Complex Numbers（複數 ℂ）",
+      "category": "definition",
+      "definition": "複數可寫成 a+bi，其中 a、b 為實數且 i²=−1；當 b=0 時就是實數。",
+      "latex": "\\mathbb{C}=\\{a+bi:a,b\\in\\mathbb{R},\\ i^2=-1\\}",
+      "simpleExplanation": "在實數之外加入虛數單位 i，讓每個數都有實部和虛部。",
+      "symbolDefinitions": [
+        { "symbol": "ℂ", "latex": "\\mathbb{C}", "description": "所有複數形成的集合。" },
+        { "symbol": "i", "latex": "i^2=-1", "description": "平方為 −1 的虛數單位。" },
+        { "symbol": "a, b", "latex": "a,b\\in\\mathbb{R}", "description": "複數的實部與虛部係數。" }
       ]
     },
     {
@@ -1197,6 +1268,41 @@
       "target": "uniform-continuity",
       "relation": "introduces uniform continuity as a stronger condition",
       "kind": "prerequisite"
+    },
+    {
+      "id": "complex-real-numbers",
+      "source": "complex-numbers",
+      "target": "real-numbers",
+      "relation": "contains as a subset",
+      "kind": "expansion"
+    },
+    {
+      "id": "real-rational-numbers",
+      "source": "real-numbers",
+      "target": "rational-numbers",
+      "relation": "contains as a subset",
+      "kind": "expansion"
+    },
+    {
+      "id": "real-irrational-numbers",
+      "source": "real-numbers",
+      "target": "irrational-numbers",
+      "relation": "contains as a subset",
+      "kind": "expansion"
+    },
+    {
+      "id": "rational-integers",
+      "source": "rational-numbers",
+      "target": "integers",
+      "relation": "contains as a subset",
+      "kind": "expansion"
+    },
+    {
+      "id": "integers-natural-numbers",
+      "source": "integers",
+      "target": "natural-numbers",
+      "relation": "contains as a subset",
+      "kind": "expansion"
     }
   ]
 }

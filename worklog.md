@@ -19,3 +19,7 @@
 ## 2026/12/02
 
 - Add epsilon-delta and uniform continuity concepts with interactive visualizers, register their visualization types, and align the new graph nodes beside continuity.
+
+## 2026/12/05
+
+- Add upper and lower bound, supremum, and infimum concepts with prerequisite links, and trigger GitHub Pages publishing on main pushes.
